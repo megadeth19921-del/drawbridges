@@ -186,7 +186,35 @@ export async function createMap({ onPick, onLook, onHover, onMove }) {
     if (sourceId === TILES) giveUpOnStreets();
   });
 
+  /* The timelapse draws its own dots, on a sheet over the map, because they change many times a second. */
+  let overlay = null;
+  const sheet = el('canvas', { className: 'sheet' });
+  function paint() {
+    if (!overlay) return;
+    const { clientWidth: width, clientHeight: height } = map.getContainer();
+    const scale = map.getPixelRatio();
+    if (sheet.width !== Math.round(width * scale) || sheet.height !== Math.round(height * scale)) {
+      sheet.width = Math.round(width * scale);
+      sheet.height = Math.round(height * scale);
+    }
+    const context = sheet.getContext('2d');
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const zoom = map.getZoom();
+    const world = 512 * 2 ** zoom;
+    const middle = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter());
+    const place = bridge => {
+      bridge.spot ??= maplibregl.MercatorCoordinate.fromLngLat(bridge);
+      let x = bridge.spot.x - middle.x;
+      x -= Math.round(x);
+      return { x: x * world + width / 2, y: (bridge.spot.y - middle.y) * world + height / 2 };
+    };
+    overlay.draw({ context, width, height, zoom, place });
+  }
+  map.on('render', paint);
+
   function bridgeAt(point, reach) {
+    if (overlay) return overlay.pick(point, reach);
     const box = [
       [point.x - reach, point.y - reach],
       [point.x + reach, point.y + reach],
@@ -223,8 +251,9 @@ export async function createMap({ onPick, onLook, onHover, onMove }) {
       if (!bridge) return;
       if (bridge !== pointedAt) onHover(bridge);
       pointedAt = bridge;
-      tip.textContent =
-        bridge.status === WORKING
+      tip.textContent = overlay
+        ? overlay.label(bridge)
+        : bridge.status === WORKING
           ? bridge.name
           : `${bridge.name} (${STATUSES[bridge.status].label.toLowerCase()})`;
       tip.style.left = `${point.x}px`;
@@ -237,6 +266,16 @@ export async function createMap({ onPick, onLook, onHover, onMove }) {
   map.on('moveend', onMove);
 
   return {
+    paint,
+    zoom: () => map.getZoom(),
+    overlay(next) {
+      overlay = next;
+      tip.hidden = true;
+      map.setLayoutProperty('dots', 'visibility', next ? 'none' : 'visible');
+      if (next) map.getCanvas().after(sheet);
+      else sheet.remove();
+      paint();
+    },
     inView(list) {
       const bounds = map.getBounds();
       return list.filter(({ lon, lat }) => bounds.contains([lon, lat]));

@@ -11,7 +11,8 @@ import {
 } from './bridges.js';
 import { diagram } from './diagram.js';
 import { debounce, el, fold, icon, newTab, number, press, toggle } from './dom.js';
-import { CARRIES, GONE, NOT_WORKING, STATUSES, STATUS_ORDER, typeColor, typeName, WORKING } from './kinds.js';
+import { hint } from './hint.js';
+import { CARRIES, GONE, NOT_WORKING, STATUSES, STATUS_ORDER, typeColor, typeName, TYPES, WORKING } from './kinds.js';
 
 const PAGE = 100;
 const BARS_SHOWN = 6;
@@ -307,12 +308,12 @@ function syncControls() {
 }
 
 /* Charts */
-function barButton(label, count, largest, { drawing, color, on, onclick }) {
+function barButton(label, count, largest, { drawing, color, on, onclick, about }) {
   const bar = el('i');
   bar.style.width = `${(count / largest) * 100}%`;
   const button = el(
     'button',
-    { title: `${label}: ${number(count)}`, onclick },
+    { onclick },
     drawing,
     el('span', { textContent: label }),
     el('span', { className: 'track' }, bar),
@@ -320,6 +321,7 @@ function barButton(label, count, largest, { drawing, color, on, onclick }) {
   );
   if (color) button.style.setProperty('--color', color);
   else if (count === largest) button.className = 'top';
+  if (about) hint(button, about);
   press(button, on);
   return button;
 }
@@ -351,6 +353,7 @@ function drawTypes() {
     barButton(typeName(type), count, counts[0][1], {
       drawing: diagram(type),
       color: typeColor(type),
+      about: TYPES[type][1],
       on: filters.types.has(type),
       onclick() {
         toggle(filters.types, type);

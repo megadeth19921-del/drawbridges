@@ -9,16 +9,19 @@ import {
   placeAddress,
   setFilters,
 } from './bridges.js';
-import { byId, debounce } from './dom.js';
+import { byId, debounce, press } from './dom.js';
 import { createMap } from './map.js';
 import { buildPanel, PATHS, showCount, showList, syncPanel } from './panel.js';
 import { share } from './share.js';
 import { foldSidebar } from './sidebar.js';
 
 let map = null;
+let mapReady;
+const ready = new Promise(resolve => (mapReady = resolve));
 let shown = bridges;
 let selected = null;
 let listPosition = 0;
+let timelapse = null; // the module, while the timelapse is on
 let around = null; // the visitor's spot and the bridges near it, while that list is open
 
 /* On the website every bridge, country and state has its own address. In any other copy the part after # names the bridge. */
@@ -28,17 +31,24 @@ const home = new URL('.', document.baseURI).pathname;
 const homeTitle = open ? 'Drawbridges of the World' : document.title;
 const backTo = country || places ? location.pathname : `${hasPages ? home : location.pathname}#map`;
 
-const listBridges = () => showList(shown, map, { onPick: pick, onPoint: prepareCard });
+const timeAddress = `${backTo.split('#')[0]}#timelapse`;
+
+const listBridges = () => {
+  if (timelapse?.isPlaying()) return;
+  showList(timelapse ? timelapse.standingNow() : shown, map, { onPick: pick, onPoint: prepareCard });
+};
 
 function applyFilters({ zoom = false } = {}) {
   shown = filterBridges();
   showCount(shown.length);
-  listBridges();
   map?.show(shown);
+  timelapse?.refresh();
+  listBridges();
   if (zoom && shown.length) isFiltered() ? map?.fit(shown) : map?.showWorld();
 }
 
 async function openCard(bridge, { move = true } = {}) {
+  if (timelapse?.isPlaying()) timelapse.pause();
   selected = bridge;
   history.replaceState(null, '', hasPages ? `${home}bridge/${bridge.slug}` : `#${bridge.slug}`);
   if (hasPages) document.title = bridge.name;
@@ -67,7 +77,7 @@ function closeCard({ stay = false } = {}) {
   byId('near').hidden = !around;
   byId('card').hidden = true;
   byId('side').scrollTop = listPosition;
-  if (!stay) history.replaceState(null, '', backTo);
+  if (!stay) history.replaceState(null, '', timelapse ? timeAddress : backTo);
   document.title = homeTitle;
   map?.select(null);
   listBridges();
@@ -87,6 +97,7 @@ async function prepareCard(bridge) {
 
 /** The bridges around the visitor. The browser asks for permission first. */
 async function openNear() {
+  timelapse?.stop();
   const button = byId('near-me');
   const note = byId('near-note');
   note.hidden = true;
@@ -136,6 +147,7 @@ async function tell(bridge) {
 }
 
 async function openDashboard() {
+  if (timelapse?.isPlaying()) timelapse.pause();
   const button = byId('open-dashboard');
   button.disabled = true;
   const [{ showDashboard }] = await Promise.all([import('./dashboard.js'), loadFacts()]);
@@ -150,6 +162,31 @@ async function openDashboard() {
       syncPanel();
       applyFilters();
       openCard(bridge);
+    },
+  });
+}
+
+async function openTimelapse() {
+  const button = byId('open-timelapse');
+  if (timelapse) return timelapse.stop();
+  button.disabled = true;
+  const [module] = await Promise.all([import('./timelapse.js'), loadFacts(), ready]);
+  button.disabled = false;
+  if (selected) closeCard();
+  if (around) closeNear();
+  if (matchMedia('(max-width: 760px)').matches) foldSidebar(true);
+  timelapse = module;
+  press(button, true);
+  if (isFiltered()) map.fit(filterBridges({ gone: true }));
+  else map.showWorld();
+  history.replaceState(null, '', timeAddress);
+  module.start(map, {
+    onRest: listBridges,
+    onStop() {
+      timelapse = null;
+      press(button, false);
+      if (location.hash === '#timelapse') history.replaceState(null, '', backTo);
+      if (!selected && !around) listBridges();
     },
   });
 }
@@ -172,6 +209,8 @@ function openFromAddress() {
   const atHome = location.pathname === home && !location.hash;
   if (atHome && selected) closeCard({ stay: true });
   showWelcome(atHome);
+  if (atHome) timelapse?.stop();
+  if (location.hash === '#timelapse' && !timelapse) openTimelapse();
   const bridge = findBridge(decodeURIComponent(location.hash.slice(1)) || (selected ? '' : open));
   if (bridge && bridge !== selected) openCard(bridge);
 }
@@ -192,7 +231,7 @@ search.addEventListener(
 );
 search.addEventListener(
   'input',
-  debounce(() => runSearch(), 120),
+  debounce(() => filters.text !== search.value && runSearch(), 120),
 );
 search.addEventListener('keydown', event => {
   if (event.key !== 'Enter') return;
@@ -215,6 +254,7 @@ byId('share')?.addEventListener('click', ({ currentTarget }) => {
   share(place ? byId('finder').querySelector('h1').textContent : homeTitle, place ? placeAddress(place) : home, currentTarget.querySelector('span'));
 });
 byId('open-dashboard').addEventListener('click', openDashboard);
+byId('open-timelapse').addEventListener('click', openTimelapse);
 byId('tell')?.addEventListener('click', () => tell());
 if (navigator.geolocation) byId('near-me').addEventListener('click', openNear);
 else byId('near-me').hidden = true;
@@ -261,6 +301,7 @@ addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   if (selected) closeCard();
   else if (around) closeNear();
+  else timelapse?.stop();
 });
 
 buildPanel(() => applyFilters());
@@ -279,6 +320,7 @@ map = await createMap({
     if (!selected && !around) listBridges();
   },
 });
+mapReady();
 if (isFiltered()) applyFilters({ zoom: true });
 if (around) map.showVisitor(around.spot, around.found);
 if (selected) {

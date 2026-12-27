@@ -1,5 +1,6 @@
 import { bridges, countBy, filters, isAntique, isFiltered, isStanding, types } from './bridges.js';
 import { diagram } from './diagram.js';
+import { hint } from './hint.js';
 import { byId, el, fold, number, press, toggle } from './dom.js';
 import { dotColor, GONE, STATUSES, STATUS_ORDER, typeColor, typeName, TYPES, WORKING } from './kinds.js';
 
@@ -52,7 +53,7 @@ function buildStatuses(onChange) {
       label,
       el('span', { textContent: number(counts.get(status)) }),
     );
-    button.title = text;
+    hint(button, text);
     statusButtons.set(status, button);
   }
   byId('statuses').append(...statusButtons.values());
@@ -79,7 +80,8 @@ function buildTypes(onChange) {
       el('b', { textContent: typeName(type) }),
       el('span', { textContent: number(counts.get(type)) }),
     );
-    button.title = TYPES[type][1];
+    hint(button, TYPES[type][1]);
+    button.classList.add('play');
     button.style.setProperty('--color', typeColor(type));
     if (position >= TYPES_SHOWN) {
       button.hidden = true;
@@ -97,6 +99,8 @@ function buildTypes(onChange) {
       more.remove();
     },
   });
+  /* The drawings open and close twice, then rest until someone points at them. */
+  byId('types').addEventListener('animationend', ({ target }) => target.closest('button').classList.remove('play'));
   byId('types').append(...typeButtons.values(), ...(rare.length ? [more] : []));
 }
 

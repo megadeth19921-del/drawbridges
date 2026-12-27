@@ -42,6 +42,7 @@ export const bridges = file.rows.map((row, index) => {
     local: '',
     alias: '',
     facts: '',
+    gone: '',
   };
 });
 
@@ -77,8 +78,8 @@ export async function loadCard(bridge) {
 let facts;
 export function loadFacts() {
   facts ??= getJson('data/facts.json').then(list => {
-    list.forEach(([waterway, built, local, alias, text], index) => {
-      Object.assign(bridges[index], { waterway, built, local, alias, facts: text });
+    list.forEach(([waterway, built, local, alias, text, gone = ''], index) => {
+      Object.assign(bridges[index], { waterway, built, local, alias, facts: text, gone });
     });
     words.clear();
   });
