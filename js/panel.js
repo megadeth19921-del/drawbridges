@@ -76,13 +76,16 @@ function buildTypes(onChange) {
       () => filters.types,
       type,
       onChange,
-      diagram(type),
-      el('b', { textContent: typeName(type) }),
+      el('i', { className: 'mark' }),
+      typeName(type),
       el('span', { textContent: number(counts.get(type)) }),
     );
-    hint(button, TYPES[type][1]);
-    button.classList.add('play');
-    button.style.setProperty('--color', typeColor(type));
+    button.querySelector('i').style.background = typeColor(type);
+    hint(button, TYPES[type][1], () => {
+      const drawing = diagram(type);
+      drawing.style.setProperty('--color', typeColor(type));
+      return drawing;
+    });
     if (position >= TYPES_SHOWN) {
       button.hidden = true;
       rare.push(button);
@@ -99,8 +102,6 @@ function buildTypes(onChange) {
       more.remove();
     },
   });
-  /* The drawings open and close twice, then rest until someone points at them. */
-  byId('types').addEventListener('animationend', ({ target }) => target.closest('button').classList.remove('play'));
   byId('types').append(...typeButtons.values(), ...(rare.length ? [more] : []));
 }
 

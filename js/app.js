@@ -266,6 +266,10 @@ byId('enter-near')?.addEventListener('click', () => {
   enter();
   openNear();
 });
+byId('enter-timelapse')?.addEventListener('click', () => {
+  enter();
+  openTimelapse();
+});
 byId('enter-country')?.addEventListener('change', ({ target }) => {
   enter();
   setFilters({ country: target.value });

@@ -111,6 +111,9 @@
           Click a dot to see how the bridge opens and whether it still works, with street and satellite views.
           You can also search by bridge, town or river.
         </p>
+        <p>
+          The <button id="enter-timelapse">timelapse</button> shows them come and go since 1800.
+        </p>
         <div class="go">
           <button id="enter" class="main">Open the map</button>
           <button id="enter-near">Near me</button>
@@ -163,6 +166,13 @@
           <button data-path="castles">Castle drawbridges</button>
           <button data-path="gone">Ones that are gone</button>
         </p>
+        <h2>What the dots mean</h2>
+        <ul class="dots">
+          <li><i class="mark working"></i>The color is the type of bridge</li>
+          <li><i class="mark idle"></i>Gray means it doesn't open anymore</li>
+          <li><i class="mark likely"></i>A ring means I couldn't confirm if it still opens</li>
+        </ul>
+        <p>Tick a type or status next to the map to see only those.</p>
         <h2>Planned</h2>
         <p>Google Street View inside the map, so you can look around without leaving the page.</p>
         <p class="foot">
@@ -210,7 +220,7 @@
             </button>
           </div>
           <h2>Types of drawbridges</h2>
-          <div id="types" role="group" aria-label="Type of bridge"></div>
+          <div id="types" class="legend" role="group" aria-label="Type of bridge"></div>
           <h2>Status</h2>
           <div id="statuses" class="legend" role="group" aria-label="Status"></div>
           <h2 id="in-view">On the map now</h2>
