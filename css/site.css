@@ -1245,6 +1245,20 @@ dd {
 .ticks span:last-child {
   transform: translateX(-100%);
 }
+/* Fewer years where the graph is short */
+.track:has(.ticks) {
+  container-type: inline-size;
+}
+@container (max-width: 430px) {
+  .ticks span:nth-child(5) {
+    display: none;
+  }
+}
+@container (max-width: 300px) {
+  .ticks span:nth-child(even):not(:last-child) {
+    display: none;
+  }
+}
 .speeds {
   display: flex;
 }
