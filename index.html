@@ -14,7 +14,7 @@
     <meta property="og:title" content="Drawbridges of the World" />
     <meta
       property="og:description"
-      content="Every drawbridge found so far, on one map, by Kevin Krzynowek."
+      content="5,693 drawbridges in 83 countries, all on one map. By Kevin Krzynowek."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -105,14 +105,17 @@
       <div>
         <h1>Drawbridges of the World</h1>
         <p class="by">by <a href="https://kevinkrzynowek.com/">Kevin Krzynowek</a></p>
-        <p>This map has every drawbridge I could find, 5,693 so far in 83 countries.</p>
+        <p>5,693 drawbridges in 83 countries, all on one map.</p>
         <p>
           Click a dot to see how the bridge opens and whether it still works, with street and satellite views.
-          If I got something wrong, let me know.
+          You can also search by bridge, town or river.
         </p>
         <div class="go">
           <button id="enter" class="main">Open the map</button>
           <button id="enter-near">Near me</button>
+          <select id="enter-country" aria-label="Search by country">
+            <option value="">Search by country</option>
+          </select>
         </div>
         <h2>Check these out</h2>
         <div id="picks">
@@ -154,8 +157,8 @@
           </a>
         </div>
         <p class="also">
-          <a href="https://kevinkrzynowek.com/projects/drawbridges/in/united-states/new-jersey">New Jersey</a>
           <button data-path="oldest">The oldest</button>
+          <button data-path="newest">The newest</button>
           <button data-path="castles">Castle drawbridges</button>
           <button data-path="gone">Ones that are gone</button>
         </p>
@@ -163,7 +166,7 @@
         <p>Google Street View inside the map, so you can look around without leaving the page.</p>
         <p class="foot">
           <a href="https://kevinkrzynowek.com/#projects">Projects</a>
-          <a href="https://kevinkrzynowek.com/projects/drawbridges/in">Every country</a>
+          <a href="https://kevinkrzynowek.com/projects/drawbridges/in">By country and state</a>
           <a href="https://github.com/megadeth19921-del/drawbridges">Data and code</a>
         </p>
       </div>
@@ -203,12 +206,6 @@
           </div>
           <h2>Types of drawbridges</h2>
           <div id="types" class="still" role="group" aria-label="Type of bridge"></div>
-          <p id="paths">
-            You can also see <button data-path="oldest">the oldest</button>,
-            <button data-path="rare">the rare types</button>,
-            <button data-path="castles">castle drawbridges</button> and
-            <button data-path="gone">the ones that are gone</button>.
-          </p>
           <h2>Status</h2>
           <div id="statuses" class="legend" role="group" aria-label="Status"></div>
           <h2 id="in-view">On the map now</h2>

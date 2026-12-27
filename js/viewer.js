@@ -10,7 +10,7 @@ import {
 } from './streetview.js';
 
 /* A bridge from above and from the street, side by side or one at a time. */
-const MODES = { both: ['both', 'Both'], above: ['satellite', 'Above'], street: ['street', 'Street'] };
+const MODES = { both: ['both', 'Both'], above: ['satellite', 'Satellite'], street: ['street', 'Street'] };
 
 let place = null;
 let spot = null;
@@ -74,8 +74,8 @@ const message = (text, link) => el('div', { className: 'message' }, el('span', {
 function showAbove() {
   above.replaceChildren(
     framesBlocked
-      ? message('The aerial view opens in a new tab here.', newTab(aerialPage(place), 'Open the aerial view'))
-      : frame(aerialFrame(place), 'From above'),
+      ? message('Satellite view opens in a new tab here.', newTab(aerialPage(place), 'Open satellite view'))
+      : frame(aerialFrame(place), 'Satellite view'),
   );
 }
 

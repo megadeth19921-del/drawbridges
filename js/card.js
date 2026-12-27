@@ -68,7 +68,7 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, addre
     icon('street'),
     streetText,
   );
-  const aboveButton = el('button', { onclick: () => onLook(bridge, 'above') }, icon('satellite'), 'From above');
+  const aboveButton = el('button', { onclick: () => onLook(bridge, 'above') }, icon('satellite'), 'Satellite view');
   const copied = el('span', { className: 'copied', role: 'status' });
   const small = (name, label, onclick, ...more) =>
     el('button', { title: label, ariaLabel: label, onclick }, icon(name), ...more);

@@ -6,10 +6,10 @@ import { dotColor, GONE, STATUSES, STATUS_ORDER, typeColor, typeName, TYPES, WOR
 const LIST_LENGTH = 80;
 const TYPES_SHOWN = 6;
 
-/* The links under the drawings */
+/* The links on the first page */
 export const PATHS = {
   oldest: { to: 1899 },
-  rare: { types: new Set(['Table', 'Transporter', 'Submersible', 'Tilt', 'Fan', 'Rolling']) },
+  newest: { from: 2015 },
   castles: { types: new Set(['Antique']) },
   gone: { statuses: new Set([GONE]) },
 };
@@ -103,11 +103,13 @@ function buildTypes(onChange) {
 export function buildPanel(onChange) {
   buildStatuses(onChange);
   buildTypes(onChange);
-  byId('country').append(
-    ...byCountry.map(([country, count]) =>
-      el('option', { value: country, textContent: `${country} (${number(count)})` }),
-    ),
-  );
+  for (const select of document.querySelectorAll('#country, #enter-country')) {
+    select.append(
+      ...byCountry.map(([country, count]) =>
+        el('option', { value: country, textContent: `${country} (${number(count)})` }),
+      ),
+    );
+  }
 }
 
 /** Puts the shared filters back into the controls after something else changed them. */

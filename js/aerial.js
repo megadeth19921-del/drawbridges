@@ -4,7 +4,8 @@ const WIDTH = 760;
 const HEIGHT = 475;
 const HALF_WIDTH = 95; // meters on the ground
 const EARTH_RADIUS = 6378137;
-const PATIENCE = 3000; // milliseconds before the spare photo is shown
+const PATIENCE = 4000; // milliseconds before the second server is asked too
+const LIMIT = 20000; // milliseconds before the photo is left out
 
 const wms = (address, layer, credit, version = '1.1.1') => ({
   credit,
@@ -13,11 +14,24 @@ const wms = (address, layer, credit, version = '1.1.1') => ({
 });
 const arcgisUrl = (address, box) =>
   `${address}?bbox=${box}&bboxSR=3857&imageSR=3857&size=${WIDTH},${HEIGHT}&format=jpg&f=image`;
-const arcgis = (address, credit, spareAddress) => ({
-  credit,
-  url: box => arcgisUrl(address, box),
-  spareUrl: spareAddress && (box => arcgisUrl(spareAddress, box)),
-});
+const arcgis = (address, credit) => ({ credit, url: box => arcgisUrl(address, box) });
+
+/* The American photos are often hazy. This has the server even out the contrast. */
+const CLEAR = `&renderingRule=${encodeURIComponent(
+  JSON.stringify({
+    rasterFunction: 'Stretch',
+    rasterFunctionArguments: {
+      StretchType: 6,
+      DRA: true,
+      MinPercent: 0.25,
+      MaxPercent: 0.25,
+      Min: 22,
+      Max: 250,
+      Raster: { rasterFunction: 'ExtractBand', rasterFunctionArguments: { BandIDs: [0, 1, 2] } },
+    },
+    outputPixelType: 'U8',
+  }),
+)}`;
 
 /* Keeps the box plain while a photo loads; without it browsers show a broken picture icon. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -27,11 +41,13 @@ const SOURCES = [
   [
     'United States',
     /^(?!Alaska)/,
-    arcgis(
-      'https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage',
-      'USGS and USDA',
-      'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export',
-    ),
+    {
+      credit: 'USDA and USGS',
+      url: box =>
+        arcgisUrl('https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer/exportImage', box) + CLEAR,
+      spareUrl: box =>
+        arcgisUrl('https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage', box) + CLEAR,
+    },
   ],
   [
     'Netherlands',
@@ -117,31 +133,31 @@ function whenNear(element, run) {
   observer.observe(element);
 }
 
-/** Loads the sharp photo. If it is slow or fails, a quicker, softer one fills in until it arrives. */
-function loadWithSpare(image, url, spareUrl, giveUp) {
-  const sharp = new Image();
-  sharp.referrerPolicy = 'no-referrer';
-  let sharpFailed = false;
-  let spareFailed = false;
-  const showSpare = () => {
-    if (image.src === BLANK) image.src = spareUrl;
+/** Shows the photo from the first server that answers. The second is only asked if the first is slow or fails. */
+function loadFirst(image, urls, giveUp) {
+  let next = 0;
+  let failed = 0;
+  let done = false;
+  const ask = () => {
+    if (done || next === urls.length) return;
+    const url = urls[next++];
+    const photo = new Image();
+    photo.referrerPolicy = 'no-referrer';
+    photo.onload = () => {
+      if (done) return;
+      done = true;
+      image.src = url;
+    };
+    photo.onerror = () => {
+      failed += 1;
+      if (failed === urls.length) giveUp();
+      else ask();
+    };
+    photo.src = url;
   };
-  const timer = setTimeout(showSpare, PATIENCE);
-  image.onerror = () => {
-    spareFailed = true;
-    if (sharpFailed) giveUp();
-  };
-  sharp.onload = () => {
-    clearTimeout(timer);
-    image.src = url;
-  };
-  sharp.onerror = () => {
-    clearTimeout(timer);
-    sharpFailed = true;
-    if (spareFailed) giveUp();
-    else showSpare();
-  };
-  sharp.src = url;
+  ask();
+  setTimeout(ask, PATIENCE);
+  setTimeout(() => done || giveUp(), LIMIT);
 }
 
 /** One open aerial photo of the bridge, or null where no country service offers it. */
@@ -163,17 +179,10 @@ export function aerialPhoto(bridge) {
     'figure',
     { className: 'aerial' },
     image,
-    el('figcaption', { textContent: `From above, about 600 feet across. Aerial photo: ${source.credit}` }),
+    el('figcaption', { textContent: `About 600 feet across. Aerial photo: ${source.credit}` }),
   );
   const box = boxAround(bridge);
   const giveUp = () => figure.remove();
-  whenNear(figure, () => {
-    if (source.spareUrl) {
-      loadWithSpare(image, source.url(box), source.spareUrl(box), giveUp);
-    } else {
-      image.onerror = giveUp;
-      image.src = source.url(box);
-    }
-  });
+  whenNear(figure, () => loadFirst(image, [source.url, source.spareUrl].filter(Boolean).map(url => url(box)), giveUp));
   return figure;
 }

@@ -22,11 +22,11 @@ let listPosition = 0;
 let around = null; // the visitor's spot and the bridges near it, while that list is open
 
 /* On the website every bridge, country and state has its own address. In any other copy the part after # names the bridge. */
-const { pages, open = '', country = '', region = '' } = document.documentElement.dataset;
+const { pages, open = '', country = '', region = '', places = '' } = document.documentElement.dataset;
 const hasPages = pages !== undefined;
 const home = new URL('.', document.baseURI).pathname;
 const homeTitle = open ? 'Drawbridges of the World' : document.title;
-const backTo = country ? location.pathname : `${hasPages ? home : location.pathname}#map`;
+const backTo = country || places ? location.pathname : `${hasPages ? home : location.pathname}#map`;
 
 const listBridges = () => showList(shown, map, { onPick: pick, onPoint: prepareCard });
 
@@ -226,11 +226,18 @@ byId('enter-near')?.addEventListener('click', () => {
   enter();
   openNear();
 });
+byId('enter-country')?.addEventListener('change', ({ target }) => {
+  enter();
+  setFilters({ country: target.value });
+  target.value = '';
+  syncPanel();
+  applyFilters({ zoom: true });
+});
 addEventListener('click', async ({ target }) => {
   const wanted = PATHS[target.dataset?.path];
   if (!wanted) return;
   if (!welcome?.hidden && welcome) enter();
-  if (wanted.to) await loadFacts();
+  if (wanted.from || wanted.to) await loadFacts();
   setFilters(structuredClone(wanted));
   syncPanel();
   applyFilters({ zoom: true });

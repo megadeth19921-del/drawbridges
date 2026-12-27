@@ -255,7 +255,6 @@ dialog {
 #tell,
 .head button,
 #clear,
-#paths button,
 #types .more {
   padding: 0;
   border: 0;
@@ -415,16 +414,6 @@ dialog {
   min-height: 32px;
   font-size: 14px;
 }
-#paths {
-  margin: 8px 0 0;
-  color: var(--quiet);
-  font-size: 15px;
-  line-height: 1.8;
-}
-#paths button {
-  color: var(--ink);
-}
-
 .legend {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -1699,6 +1688,14 @@ dd {
   }
 }
 
+/* The page with every country has only that list */
+[data-places] #finder > :not(.trail, header, #places, #about) {
+  display: none;
+}
+[data-places] #places {
+  margin-top: 14px;
+}
+
 /* Lists of bridges on the page of a country or state */
 #places ul {
   margin: 0;
@@ -1916,6 +1913,11 @@ dd {
   padding: 0 22px;
   font-weight: 700;
 }
+.go select {
+  width: auto;
+  min-height: 50px;
+  font-weight: 700;
+}
 .go .main {
   border-color: var(--sign);
   background: var(--sign);
@@ -1983,5 +1985,8 @@ dd {
   }
   .go button {
     flex: 1;
+  }
+  .go select {
+    flex: 1 1 100%;
   }
 }
