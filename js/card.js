@@ -37,14 +37,13 @@ function typeBox({ type }) {
 }
 
 function factList({ lat, lon }, record) {
-  const { alias, waterway, built, details, seen, looked, source, photoPage, photo } = record;
+  const { alias, waterway, built, details, source, photoPage, photo } = record;
   const facts = [
     ['Also listed as', alias],
     ['Crosses', waterway],
     ['Built', built],
     ['Position', `${lat.toFixed(5)}, ${lon.toFixed(5)}`],
     ['Details', details],
-    ['Seen', seen && looked ? `${seen} (${looked})` : seen],
     ['Source', isAddress(source) && newTab(source, siteName(source))],
     ['Photos', isAddress(photoPage) && !photo && newTab(photoPage, `on ${siteName(photoPage)}`)],
   ];

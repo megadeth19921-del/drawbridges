@@ -923,7 +923,11 @@ dd {
 .sliding {
   --open: translateX(-36px);
 }
-/* In lists the drawings stand still, so the page does no work for them. They move under the pointer. */
+/* Under the first page the side panel cannot be seen, so its drawings wait. */
+.welcome #types * {
+  animation-play-state: paused;
+}
+/* In long lists the drawings stand still, so the page does no work for them. They move under the pointer. */
 .still
   :is(
     .leaf-left,
