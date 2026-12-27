@@ -1058,6 +1058,7 @@ dd {
 #map {
   position: relative;
   grid-column: 3;
+  container: map / inline-size;
   background: #19202f;
 }
 #fold {
@@ -1318,14 +1319,14 @@ dd {
 .in-time #map-note {
   margin-bottom: 10px;
 }
-@media (max-width: 1100px) {
+@container map (max-width: 860px) {
   #timelapse dl,
   .dated {
     grid-column: 1 / -1;
     justify-self: start;
   }
 }
-@media (max-width: 760px) {
+@container map (max-width: 680px) {
   #timelapse {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 10px 12px;
@@ -1343,15 +1344,13 @@ dd {
     grid-column: 1 / -1;
   }
   #timelapse dl {
-    display: grid;
-    width: 100%;
-  }
-  #timelapse dl div {
-    justify-content: space-between;
+    gap: 2px 20px;
   }
   .speeds button {
     padding: 0 8px;
   }
+}
+@media (max-width: 760px) {
   .in-time #fold {
     bottom: calc(var(--timelapse, 0px) + 10px);
   }
