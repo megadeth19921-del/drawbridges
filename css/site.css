@@ -2389,7 +2389,7 @@ dd {
   font-weight: 700;
   text-decoration: none;
 }
-#trend h3 {
+:is(#trend, #rules) h3 {
   margin: 34px 0 8px;
 }
 #trend table {
