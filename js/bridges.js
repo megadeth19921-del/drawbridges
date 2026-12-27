@@ -128,6 +128,7 @@ const noFilters = () => ({
   to: 0,
   types: new Set(),
   statuses: new Set(),
+  only: null, // a saved or shared list, as slug and place in the list
 });
 
 export const filters = noFilters();
@@ -142,18 +143,20 @@ export const isFiltered = () =>
     filters.from ||
     filters.to ||
     filters.types.size ||
-    filters.statuses.size,
+    filters.statuses.size ||
+    filters.only,
   );
 
 /**
  * Castle drawbridges stay out of sight until something is filtered, or when `castles` asks for them.
- * Vanished bridges need the status filter or a range of years, or `gone`.
+ * Vanished bridges need the status filter, a range of years or a list that has them, or `gone`.
  */
-export function filterBridges({ castles = isFiltered(), gone = Boolean(filters.from || filters.to) } = {}) {
-  const { country, region, carries, from, to, types: wantedTypes, statuses } = filters;
+export function filterBridges({ castles = isFiltered(), gone = Boolean(filters.from || filters.to || filters.only) } = {}) {
+  const { country, region, carries, from, to, types: wantedTypes, statuses, only } = filters;
   const wantedWords = fold(filters.text).split(/\s+/).filter(Boolean);
   return bridges.filter(
     bridge =>
+      (!only || only.has(bridge.slug)) &&
       (statuses.size ? statuses.has(bridge.status) : gone || bridge.status !== GONE) &&
       (wantedTypes.size ? wantedTypes.has(bridge.type) : castles || !isAntique(bridge)) &&
       (!country || bridge.country === country) &&

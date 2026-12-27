@@ -270,7 +270,9 @@ dialog {
   gap: 14px;
 }
 .result {
-  margin-top: 10px;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 6px;
 }
 #count {
   margin: 0;
@@ -2102,11 +2104,11 @@ dd {
   align-items: center;
 }
 .trail .home,
-#card .bar button:first-child {
+#card .bar > button:first-child {
   justify-self: start;
 }
-.trail .hub,
-#card .bar button:last-child {
+.trail .end,
+#card .bar > button:last-child {
   justify-self: end;
 }
 #share,
@@ -2126,6 +2128,194 @@ dd {
   color: var(--quiet);
   font-size: 14px;
   white-space: nowrap;
+}
+
+/* Saved bridges */
+#card .keep {
+  display: flex;
+}
+#card .save[aria-pressed='true'] {
+  color: var(--sign);
+}
+#card .save[aria-pressed='true'] .icon {
+  fill: currentcolor;
+}
+.tools .pick {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.tools .pick #country {
+  grid-column: auto;
+}
+#open-saved {
+  min-width: 104px;
+  height: 46px;
+  padding: 0 14px;
+  border-color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+#open-saved[aria-pressed='true'] {
+  border-color: var(--sign);
+  background: var(--sign);
+  color: var(--on-sign);
+}
+#saved-bar {
+  grid-column: 1 / -1;
+}
+#saved-bar .actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+#saved-bar .actions[hidden] {
+  display: none;
+}
+#saved-bar .actions button {
+  height: 42px;
+  padding: 0 4px;
+  font-size: 15px;
+}
+#saved-bar p {
+  margin: 8px 0 4px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+#saved-bar p:not(:has(.say:not(:empty))) {
+  display: none;
+}
+#unshare {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trail .end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.acct {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.acct:hover {
+  text-decoration: underline;
+}
+/* Until it is known whether someone is signed in */
+html:not(.open) .acct {
+  visibility: hidden;
+}
+
+/* Signing in without leaving the map */
+dialog.who {
+  display: block;
+  width: min(440px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+}
+dialog.who::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+dialog.who h2 {
+  font-size: 21px;
+}
+dialog.who p {
+  margin: 6px 0 18px;
+  color: var(--quiet);
+}
+dialog.who [hidden] {
+  display: none;
+}
+dialog.who .fld {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+dialog.who input {
+  height: 48px;
+  background: var(--shade);
+}
+dialog.who .code {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+dialog.who .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-color: var(--sign);
+  background: var(--sign);
+  color: var(--on-sign);
+  font-weight: 700;
+}
+dialog.who .btn:not(:disabled):hover {
+  background: #ffdc4d;
+}
+dialog.who .way {
+  width: 100%;
+  border-color: var(--bar);
+  background: none;
+  color: var(--ink);
+}
+dialog.who .way:not(:disabled):hover {
+  background: var(--shade);
+}
+dialog.who .or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+dialog.who .or::before,
+dialog.who .or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+dialog.who .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+dialog.who .txt-btn {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+dialog.who .say {
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+dialog.who .say:empty {
+  display: none;
+}
+dialog.who .say.bad {
+  color: #ff9a80;
 }
 
 /* The first page. The map shows through beside the text. */
@@ -2297,6 +2487,12 @@ dd {
 .read nav a {
   display: inline-block;
   padding: 6px 0;
+}
+.read .over {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .read h1 {
   margin: 26px 0 10px;

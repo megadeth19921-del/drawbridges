@@ -1,9 +1,10 @@
 import { aerialPhoto } from './aerial.js';
 import { isAntique, placeAddress } from './bridges.js';
 import { diagram } from './diagram.js';
-import { byId, el, icon, newTab } from './dom.js';
+import { byId, el, icon, newTab, press } from './dom.js';
 import { GONE, LIKELY_WORKING, STATUSES, typeColor, TYPES, WORKING } from './kinds.js';
 import { chosenPhoto, findPhoto } from './photo.js';
+import { isSaved, onSaved } from './saved.js';
 import { share } from './share.js';
 import { findStreetView, markMissing, serviceLinks, warmUp } from './streetview.js';
 
@@ -11,6 +12,15 @@ const isAddress = text => /^https?:/.test(text ?? '');
 const siteName = address => new URL(address).hostname.replace(/^www\./, '');
 
 let current = null;
+
+function syncSave() {
+  const button = byId('card').querySelector('.save');
+  if (!button || !current) return;
+  const on = isSaved(current);
+  press(button, on);
+  button.title = on ? 'Saved' : 'Save';
+}
+onSaved(syncSave);
 
 function statusBox(bridge, { why, whySource }) {
   if (isAntique(bridge) && bridge.status !== GONE) return null;
@@ -57,7 +67,7 @@ function factList({ lat, lon }, record) {
 }
 
 /** Draws the card in one go, so nothing moves while its pictures load. */
-export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, address }) {
+export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSave, address }) {
   current = bridge;
   const place = [bridge.region, bridge.country].filter(Boolean).join(', ');
   const streetText = el('span', { textContent: 'Street view' });
@@ -78,7 +88,12 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, addre
         'div',
         { className: 'bar' },
         small('back', 'Back', onBack),
-        small('share', 'Share', () => share(bridge.name, address, copied), copied),
+        el(
+          'div',
+          { className: 'keep' },
+          onSave && Object.assign(small('save', 'Save', () => onSave(!isSaved(bridge), copied)), { className: 'save' }),
+          small('share', 'Share', () => share(bridge.name, address, copied), copied),
+        ),
         small('zoom', 'Zoom in', onZoom),
       ),
       el('h2', { textContent: bridge.name }),
@@ -94,6 +109,7 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, addre
     ].filter(Boolean),
   );
 
+  syncSave();
   if (onTell) showNotes(bridge, card);
 
   /* Gets the next step ready: most people look at the bridge from here. */

@@ -13,6 +13,7 @@ import {
 import { byId, debounce, press } from './dom.js';
 import { createMap } from './map.js';
 import { buildPanel, PATHS, showCount, showList, syncPanel } from './panel.js';
+import { isSaved, isSignedIn, link, loadSaved, loadShared, onSaved, savedList, setSaved, shareSaved, signIn } from './saved.js';
 import { share } from './share.js';
 import { foldSidebar } from './sidebar.js';
 
@@ -23,16 +24,19 @@ let shown = bridges;
 let selected = null;
 let listPosition = 0;
 let timelapse = null; // the module, while the timelapse is on
+let mine = false; // while the visitor's own saved bridges are the only ones shown
 let around = null; // the visitor's spot and the bridges near it, while that list is open
 
 /* On the website every bridge, country and state has its own address. In any other copy the part after # names the bridge. */
-const { pages, open = '', country = '', region = '', places = '' } = document.documentElement.dataset;
+const { pages, open = '', country = '', region = '', places = '', list = '' } = document.documentElement.dataset;
 const hasPages = pages !== undefined;
 const home = new URL('.', document.baseURI).pathname;
 const homeTitle = open ? 'Drawbridges of the World' : document.title;
-const backTo = country || places ? location.pathname : `${hasPages ? home : location.pathname}#map`;
+const backTo = country || places || list ? location.pathname : `${hasPages ? home : location.pathname}#map`;
 
 const timeAddress = `${backTo.split('#')[0]}#timelapse`;
+const savedAddress = `${home}#saved`;
+const restAddress = () => (timelapse ? timeAddress : mine ? savedAddress : backTo);
 
 const listBridges = () => {
   if (timelapse?.isPlaying()) return;
@@ -40,6 +44,7 @@ const listBridges = () => {
 };
 
 function applyFilters({ zoom = false } = {}) {
+  if (mine && !filters.only) endSaved();
   shown = filterBridges();
   showCount(shown.length);
   map?.show(shown);
@@ -62,6 +67,7 @@ async function openCard(bridge, { move = true } = {}) {
     onLook: look,
     onZoom: () => map?.zoomIn(bridge),
     onTell: hasPages && (() => tell(bridge)),
+    onSave: hasPages && ((on, say) => save(bridge, on, say)),
     address: hasPages ? `${home}bridge/${bridge.slug}` : location.href,
   });
   if (byId('card').hidden) listPosition = byId('side').scrollTop;
@@ -78,7 +84,7 @@ function closeCard({ stay = false } = {}) {
   byId('near').hidden = !around;
   byId('card').hidden = true;
   byId('side').scrollTop = listPosition;
-  if (!stay) history.replaceState(null, '', timelapse ? timeAddress : backTo);
+  if (!stay) history.replaceState(null, '', restAddress());
   document.title = homeTitle;
   map?.select(null);
   listBridges();
@@ -147,6 +153,93 @@ async function tell(bridge) {
   openNote(bridge);
 }
 
+/** Saves a bridge or takes it off the list. Someone who isn't signed in is asked to first. */
+async function save(bridge, on, say) {
+  if (!isSignedIn()) return signIn(bridge);
+  try {
+    await setSaved(bridge, on);
+  } catch ({ message }) {
+    say.textContent = message.length < 24 ? message : "Couldn't save";
+    setTimeout(() => (say.textContent = ''), 3000);
+  }
+}
+
+const savedBar = byId('saved-bar');
+const sayInBar = text => (savedBar.querySelector('.say').textContent = text);
+
+/** What can be done with the list that is on the map: the visitor's own, or one that somebody shared. */
+function showSavedBar() {
+  if (!savedBar) return;
+  savedBar.hidden = !mine && !list;
+  const count = filters.only?.size ?? 0;
+  savedBar.querySelector('.actions').hidden = !count;
+  byId('share-saved').hidden = !mine;
+  byId('unshare').hidden = !mine || !link || !count;
+  if (mine) sayInBar(count ? (link ? 'Anyone with the link sees your current list, but not your name.' : '') : 'Nothing saved yet. Open a bridge and press the bookmark at the top.');
+}
+
+function endSaved() {
+  mine = false;
+  press(byId('open-saved'), false);
+  showSavedBar();
+  if (location.hash === '#saved') history.replaceState(null, '', backTo);
+}
+
+/** Shows only the saved bridges, or everything again. */
+function openSaved() {
+  if (mine) {
+    filters.only = null;
+    return applyFilters({ zoom: true });
+  }
+  if (!isSignedIn()) return signIn(null, () => mine || openSaved());
+  if (country || places || list) return location.assign(savedAddress);
+  if (selected) closeCard();
+  if (around) closeNear();
+  setFilters({ only: savedList() });
+  mine = true;
+  press(byId('open-saved'), true);
+  syncPanel();
+  showSavedBar();
+  applyFilters({ zoom: filters.only.size > 0 });
+  history.replaceState(null, '', restAddress());
+}
+
+/* Keeps the button, the bar and the map in step with the account */
+onSaved(() => {
+  const button = byId('open-saved');
+  if (!button) return;
+  const saved = savedList();
+  button.textContent = saved.size ? `Saved ${saved.size}` : 'Saved';
+  if (mine) {
+    if (filters.only.size !== saved.size) {
+      filters.only = saved;
+      applyFilters();
+    }
+    showSavedBar();
+  } else if (location.hash === '#saved' && isSignedIn()) openSaved();
+});
+
+/** A list that somebody shared. Its address opens the map with those bridges. */
+async function openShared() {
+  filters.only = new Map();
+  byId('clear').textContent = 'Show all drawbridges';
+  const found = await loadShared(list).catch(() => undefined);
+  if (found) filters.only = found;
+  showSavedBar();
+  applyFilters({ zoom: true });
+  if (!found) {
+    sayInBar(found === null ? "This list isn't shared anymore." : "The list didn't load. Try again in a moment.");
+  }
+}
+
+async function exportList(kind) {
+  const [module] = await Promise.all([import('./export.js'), loadFacts()]);
+  const order = filters.only;
+  const listed = [...filterBridges()].sort((a, b) => order.get(a.slug) - order.get(b.slug));
+  if (kind === 'csv') module.downloadCsv(listed, 'drawbridge-list');
+  else module.downloadKml(listed, 'drawbridge-list', bridge => new URL(`${home}bridge/${bridge.slug}`, location.href).href);
+}
+
 async function openDashboard() {
   if (timelapse?.isPlaying()) timelapse.pause();
   const button = byId('open-dashboard');
@@ -186,7 +279,7 @@ async function openTimelapse() {
     onStop() {
       timelapse = null;
       press(button, false);
-      if (location.hash === '#timelapse') history.replaceState(null, '', backTo);
+      if (location.hash === '#timelapse') history.replaceState(null, '', restAddress());
       if (!selected && !around) listBridges();
     },
   });
@@ -212,6 +305,7 @@ function openFromAddress() {
   showWelcome(atHome);
   if (atHome) timelapse?.stop();
   if (location.hash === '#timelapse' && !timelapse) openTimelapse();
+  if (location.hash === '#saved' && isSignedIn() && !mine) openSaved();
   const bridge = findBridge(decodeURIComponent(location.hash.slice(1)) || (selected ? '' : open));
   if (bridge && bridge !== selected) openCard(bridge);
 }
@@ -245,18 +339,42 @@ byId('country').addEventListener('change', event => {
   applyFilters({ zoom: true });
 });
 byId('clear').addEventListener('click', () => {
-  if (country) return location.assign(`${home}#map`);
+  if (country || list) return location.assign(`${home}#map`);
   setFilters();
   syncPanel();
   applyFilters({ zoom: true });
 });
 byId('share')?.addEventListener('click', ({ currentTarget }) => {
   const place = filters.country && { country: filters.country, region: filters.region };
-  share(place ? byId('finder').querySelector('h1').textContent : homeTitle, place ? placeAddress(place) : home, currentTarget.querySelector('span'));
+  const address = place ? placeAddress(place) : list ? location.pathname : home;
+  share(place ? byId('finder').querySelector('h1').textContent : homeTitle, address, currentTarget.querySelector('span'));
 });
 byId('open-dashboard').addEventListener('click', openDashboard);
 byId('open-timelapse').addEventListener('click', openTimelapse);
 byId('tell')?.addEventListener('click', () => tell());
+byId('open-saved')?.addEventListener('click', openSaved);
+byId('share-saved')?.addEventListener('click', async ({ currentTarget: button }) => {
+  button.disabled = true;
+  try {
+    const id = link || (await shareSaved(true));
+    await share('A list of drawbridges', `${home}list/${id}`, { set textContent(text) { button.textContent = text || 'Share list'; } });
+  } catch ({ message }) {
+    sayInBar(message);
+  }
+  button.disabled = false;
+});
+byId('unshare')?.addEventListener('click', async ({ currentTarget: button }) => {
+  button.disabled = true;
+  try {
+    await shareSaved(false);
+    sayInBar('The link no longer works. Sharing again makes a new one.');
+  } catch ({ message }) {
+    sayInBar(message);
+  }
+  button.disabled = false;
+});
+byId('list-csv')?.addEventListener('click', () => exportList('csv'));
+byId('list-kml')?.addEventListener('click', () => exportList('kml'));
 if (navigator.geolocation) byId('near-me').addEventListener('click', openNear);
 else byId('near-me').hidden = true;
 /* Without its photo a pick is still a link */
@@ -270,6 +388,10 @@ byId('enter-near')?.addEventListener('click', () => {
 byId('enter-timelapse')?.addEventListener('click', () => {
   enter();
   openTimelapse();
+});
+byId('enter-saved')?.addEventListener('click', () => {
+  enter();
+  if (!mine) openSaved();
 });
 byId('enter-dashboard')?.addEventListener('click', () => {
   enter();
@@ -318,8 +440,10 @@ if (country) {
   setFilters({ country, region });
   syncPanel();
 }
-applyFilters();
+if (list) openShared();
+else applyFilters();
 openFromAddress();
+if (hasPages) loadSaved().catch(() => {});
 
 map = await createMap({
   onPick: bridge => openCard(bridge, { move: false }),

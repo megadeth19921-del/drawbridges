@@ -11,6 +11,7 @@ import {
 } from './bridges.js';
 import { diagram } from './diagram.js';
 import { debounce, el, fold, icon, newTab, number, press, toggle } from './dom.js';
+import { downloadCsv, statusName } from './export.js';
 import { hint } from './hint.js';
 import { CARRIES, GONE, NOT_WORKING, STATUSES, STATUS_ORDER, typeColor, typeName, TYPES, WORKING } from './kinds.js';
 
@@ -44,8 +45,6 @@ const EXAMPLES = [
   ['Castle drawbridges', { types: new Set(['Antique']) }],
 ];
 
-const statusName = bridge =>
-  isAntique(bridge) && bridge.status !== GONE ? '' : STATUSES[bridge.status].label;
 const COLUMNS = [
   { key: 'name', title: 'Bridge' },
   { key: 'built', title: 'Built', sortValue: bridge => Number(bridge.built) || null },
@@ -258,7 +257,7 @@ const dashboard = el(
         'div',
         { className: 'actions' },
         order,
-        el('button', { onclick: download }, icon('download'), 'Download (CSV)'),
+        el('button', { onclick: () => downloadCsv(rows, 'drawbridges') }, icon('download'), 'Download (CSV)'),
       ),
     ),
     table,
@@ -542,50 +541,6 @@ function draw() {
   drawCountries();
   drawDecades();
   drawTable();
-}
-
-/* Download. A leading quote keeps spreadsheets from reading a name as a formula. */
-function csvCell(value) {
-  const text = String(value ?? '');
-  const safe = /^[=+\-@]/.test(text) && Number.isNaN(Number(text)) ? `'${text}` : text;
-  return `"${safe.replaceAll('"', '""')}"`;
-}
-
-function download() {
-  const header = [
-    'Name',
-    'Type',
-    'Status',
-    'Region',
-    'Country',
-    'Crosses',
-    'Built',
-    'Carries',
-    'Details',
-    'Latitude',
-    'Longitude',
-  ];
-  const lines = rows.map(bridge =>
-    [
-      bridge.name,
-      bridge.type,
-      statusName(bridge) || 'Antique',
-      bridge.region,
-      bridge.country,
-      bridge.waterway,
-      bridge.built,
-      [...bridge.carries].map(key => CARRIES[key]).join(' and '),
-      bridge.facts,
-      bridge.lat,
-      bridge.lon,
-    ]
-      .map(csvCell)
-      .join(','),
-  );
-  const file = new Blob([`\ufeff${[header.join(','), ...lines].join('\r\n')}`], { type: 'text/csv' });
-  const href = URL.createObjectURL(file);
-  el('a', { href, download: 'drawbridges.csv' }).click();
-  setTimeout(() => URL.revokeObjectURL(href), 5000);
 }
 
 /* Events */

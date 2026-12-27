@@ -1,0 +1,104 @@
+import { findBridge } from './bridges.js';
+
+/* The bridges somebody saved to their account. Only the website has accounts, any other copy never loads this. */
+const PENDING = 'drawbridges-save';
+const PENDING_TIME = 15 * 60_000;
+
+const account = () => import('/a/account.js');
+const listeners = [];
+
+let person = null;
+let slugs = [];
+export let link = '';
+
+export const isSignedIn = () => Boolean(person);
+export const isSaved = bridge => slugs.includes(bridge.slug);
+/** The saved bridges as slug and place in the list, the last one saved first. */
+export const savedList = () => toList(slugs);
+export const toList = wanted => new Map(wanted.filter(slug => findBridge(slug)).map((slug, index) => [slug, index]));
+export const onSaved = run => listeners.push(run);
+const tellAll = () => listeners.forEach(run => run());
+
+/* Signing in with Google leaves the page. The bridge that started it is saved on the way back. */
+function remember(bridge) {
+  try {
+    if (bridge) sessionStorage.setItem(PENDING, `${bridge.slug} ${Date.now()}`);
+    else sessionStorage.removeItem(PENDING);
+  } catch {
+    /* Then it takes one more press. */
+  }
+}
+function remembered() {
+  try {
+    const [slug, time] = (sessionStorage.getItem(PENDING) ?? '').split(' ');
+    return Date.now() - time < PENDING_TIME ? findBridge(slug) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function loadSaved() {
+  const { call, me } = await account();
+  person = (await me()).person;
+  if (person) {
+    const saved = await call('saved');
+    slugs = saved.bridges.map(({ slug }) => slug);
+    link = saved.link;
+    const waiting = remembered();
+    remember(null);
+    if (waiting && !isSaved(waiting)) await setSaved(waiting, true).catch(() => {});
+  }
+  tellAll();
+}
+
+/** Shows at once. If the server says no, it goes back. */
+export async function setSaved(bridge, on) {
+  const before = slugs;
+  slugs = slugs.filter(slug => slug !== bridge.slug);
+  if (on) slugs.unshift(bridge.slug);
+  tellAll();
+  try {
+    const { call } = await account();
+    await call('saved', { slug: bridge.slug, on });
+  } catch (error) {
+    slugs = before;
+    tellAll();
+    throw error;
+  }
+}
+
+export async function shareSaved(on) {
+  const { call } = await account();
+  ({ link } = await call('saved/share', { on }));
+  tellAll();
+  return link;
+}
+
+/** Asks for an email address or a Google account, then runs `next`. With a bridge, that one is saved right after. */
+export async function signIn(bridge, next = () => {}) {
+  const { fill, me, openSignIn } = await account();
+  remember(bridge);
+  const { google, person: known } = await me();
+  if (known) {
+    await loadSaved(); // the page was still finding out who this is
+    return next();
+  }
+  openSignIn({
+    title: bridge ? 'Save this bridge' : 'Saved bridges',
+    about: 'Sign in to save bridges and share your list. New here? Signing in makes your account.',
+    google,
+    passkey: true,
+    async done() {
+      await fill();
+      await loadSaved();
+      next();
+    },
+  });
+}
+
+export async function loadShared(id) {
+  const response = await fetch(`/api/list?id=${id}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(String(response.status));
+  return toList((await response.json()).slugs);
+}

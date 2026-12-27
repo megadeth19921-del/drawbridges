@@ -130,8 +130,15 @@ export function syncPanel() {
 
 export function showCount(found) {
   const filtered = isFiltered();
-  byId('count').textContent = filtered
-    ? `${number(found)} ${found === 1 ? 'bridge' : 'bridges'} found`
+  const { only } = filters;
+  const shared = document.documentElement.dataset.list;
+  const bridges = found === 1 ? 'bridge' : 'bridges';
+  byId('count').textContent = only
+    ? only.size
+      ? `${number(found)} ${shared ? `${bridges} on this list` : `saved ${bridges}`}`
+      : ''
+    : filtered
+    ? `${number(found)} ${bridges} found`
     : `${number(standing.length)} movable bridges in ${byCountry.length} countries`;
   byId('clear').hidden = !filtered;
   byId('start')?.toggleAttribute('hidden', filtered);
@@ -154,15 +161,24 @@ function byRelevance(text) {
 /** Lists the bridges in view, or every match while searching. */
 export function showList(shown, map, { onPick, onPoint }) {
   const text = filters.text.trim();
-  const listed = text ? [...shown].sort(byRelevance(text)) : plainFirst(map ? map.inView(shown) : shown);
+  const { only } = filters;
+  const listed = text
+    ? [...shown].sort(byRelevance(text))
+    : only
+      ? [...shown].sort((a, b) => only.get(a.slug) - only.get(b.slug))
+      : plainFirst(map ? map.inView(shown) : shown);
+  const length = only ? listed.length : LIST_LENGTH;
   const total = number(listed.length);
+  byId('in-view').hidden = only?.size === 0;
   byId('in-view').textContent = text
     ? `${total} found`
+    : only
+      ? `${document.documentElement.dataset.list ? 'On this list' : 'Saved'}: ${total}`
     : listed.length > LIST_LENGTH
       ? `On the map now: ${LIST_LENGTH} of ${total}`
       : `On the map now: ${total}`;
   byId('list').replaceChildren(
-    ...listed.slice(0, LIST_LENGTH).map(bridge => {
+    ...listed.slice(0, length).map(bridge => {
       const dot = el('i');
       dot.style.background = dotColor(bridge);
       const status = bridge.status === WORKING ? '' : STATUSES[bridge.status].label.toLowerCase();
