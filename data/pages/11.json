@@ -1,5 +1,5 @@
 {
-"amsterdam-bridge-toronto":["Amsterdam Bridge (Toronto)","Bascule",3,"Canada","Ontario",43.63835,-79.38403,0],
+"amsterdam-bridge-toronto":["Amsterdam Bridge (Toronto)","Bascule",2,"Canada","Ontario",43.63835,-79.38403,1],
 "bahr-yusuf-drawbridge-at-28-6359-30-7267":["Bahr Yusuf Drawbridge at 28.6359, 30.7267","Bascule",5,"Egypt","Minya",28.63589,30.72674,1],
 "bank-street-bridge-heron-quays-london":["Bank Street Bridge (Heron Quays, London)","Bascule",4,"United Kingdom","England",51.5036,-0.02251,0],
 "barmouth-bridge-swing-span":["Barmouth Bridge swing span","Swing",1,"United Kingdom","Wales",52.7189,-4.0446,1],
@@ -101,7 +101,7 @@
 "sebalderbuursterklap":["Sebalderbuursterklap","Lift",0,"Netherlands","Groningen",53.22117,6.31684,1],
 "selby-railway-swing-bridge":["Selby Railway Swing Bridge","Swing",0,"United Kingdom","England",53.78414,-1.06231,1],
 "sensen-floating-bridge-padi-raya":["Sensen Floating Bridge (Padi Raya)","Pontoon",4,"Indonesia","West Kalimantan",0.09864,109.46118,1],
-"shardlow-flood-lock-sliding-bridge":["Shardlow Flood Lock sliding bridge","Retractable",3,"United Kingdom","England",52.87057,-1.33663,0],
+"shardlow-flood-lock-sliding-bridge":["Shardlow Flood Lock sliding bridge","Retractable",5,"United Kingdom","England",52.87057,-1.33663,0],
 "skotfoss-lock-bridge":["Skotfoss Lock Bridge","Bascule",0,"Norway","Telemark",59.21169,9.5226,1],
 "slattery-bridge-sand-island-honolulu":["Slattery Bridge (Sand Island, Honolulu)","Bascule",2,"United States","Hawaii",21.31474,-157.88825,1],
 "snaggaardbrug-swing-bridge-bruges":["Snaggaardbrug swing bridge (Bruges)","Swing",1,"Belgium","Flanders",51.21522,3.22923,1],

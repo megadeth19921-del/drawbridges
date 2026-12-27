@@ -83,7 +83,7 @@
 "naburn-lock-swing-bridge":["Naburn Lock Swing Bridge","Swing",0,"United Kingdom","England",53.89341,-1.09741,1],
 "nag-hammadi-road-bridge":["Nag Hammadi Road Bridge","Swing",0,"Egypt","Qena",26.04488,32.24833,1],
 "nieuwersluisbrug":["Nieuwersluisbrug","Bascule",0,"Netherlands","Utrecht",52.19608,5.00802,1],
-"northwest-river-railroad-bridge-chesapeake-va":["Northwest River Railroad Bridge (Chesapeake, VA)","Swing",3,"United States","Virginia",36.56743,-76.19865,0],
+"northwest-river-railroad-bridge-chesapeake-va":["Northwest River Railroad Bridge (Chesapeake, VA)","Swing",5,"United States","Virginia",36.56743,-76.19865,1],
 "notre-dame-de-la-garde-drawbridge-marseille":["Notre-Dame de la Garde drawbridge (Marseille)","Antique",0,"France","Provence-Alpes-Cote d'Azur",43.28416,5.37091,1],
 "old-pamban-bridge":["Old Pamban Bridge","Rolling bascule",1,"India","Tamil Nadu",9.28297,79.20531,1],
 "ooievaarsbrug":["Ooievaarsbrug","Bascule",0,"Netherlands","South Holland",51.91897,4.39839,1],
@@ -129,7 +129,7 @@
 "walpole-island-swing-bridge":["Walpole Island Swing Bridge","Swing",0,"Canada","Ontario",42.59278,-82.47449,1],
 "west-bridge-grays-harbor-county-wa":["West Bridge (Grays Harbor County, WA)","Swing",1,"United States","Washington",46.97211,-123.80913,0],
 "wilhelminabrug-marken":["Wilhelminabrug (Marken)","Bascule",5,"Netherlands","North Holland",52.45943,5.10551,1],
-"wisconsin-river-railroad-bridge-richland-county-wi":["Wisconsin River Railroad Bridge (Richland County, WI)","Swing",3,"United States","Wisconsin",43.17422,-90.03324,1],
+"wisconsin-river-railroad-bridge-richland-county-wi":["Wisconsin River Railroad Bridge (Richland County, WI)","Swing",5,"United States","Wisconsin",43.17422,-90.03324,1],
 "zeedoksluis-brug":["Zeedoksluis brug","Bascule",0,"Netherlands","North Holland",52.96045,4.77433,1],
 "zijtak-oostzijde-lift-bridge":["Zijtak Oostzijde lift bridge","Lift",4,"Netherlands","Drenthe",52.69922,6.8669,1]
 }

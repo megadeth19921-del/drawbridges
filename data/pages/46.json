@@ -87,7 +87,7 @@
 "prospect-street-bridge-houma":["Prospect Street Bridge (Houma)","Lift",0,"United States","Louisiana",29.5915,-90.67839,1],
 "rengersbrug-foxhol":["Rengersbrug (Foxhol)","Bascule",0,"Netherlands","Groningen",53.17132,6.7283,1],
 "rijneveld-drawbridge-boskoop":["Rijneveld drawbridge (Boskoop)","Bascule",4,"Netherlands","South Holland",52.0858,4.66457,1],
-"salverdabrug-franeker":["Salverdabrug (Franeker)","Bascule",3,"Netherlands","Friesland",53.18563,5.55435,0],
+"salverdabrug-franeker":["Salverdabrug (Franeker)","Bascule",5,"Netherlands","Friesland",53.18563,5.55435,0],
 "schoterbrug-brug-1":["Schoterbrug (Brug 1)","Bascule",0,"Netherlands","North Holland",52.40238,4.65695,1],
 "second-granville-street-bridge":["Second Granville Street Bridge","Swing",1,"Canada","British Columbia",49.27207,-123.13261,1],
 "skansbron-bascule-bridge":["Skansbron bascule bridge","Bascule",0,"Sweden","Stockholm",59.30349,18.07979,1],
@@ -108,7 +108,7 @@
 "veenhoopsbrug":["Veenhoopsbrug","Bascule",0,"Netherlands","Drenthe",52.94279,6.43815,1],
 "victoria-bridge-townsville":["Victoria Bridge (Townsville)","Swing",2,"Australia","Queensland",-19.2604,146.8184,1],
 "vlietsterbrug-franeker":["Vlietsterbrug (Franeker)","Bascule",5,"Netherlands","Friesland",53.18462,5.53733,1],
-"waw-railway-bascule-bridge":["Waw railway bascule bridge","Rolling bascule",3,"Myanmar","Bago",17.4789,96.67893,0],
+"waw-railway-bascule-bridge":["Waw railway bascule bridge","Rolling bascule",5,"Myanmar","Bago",17.4789,96.67893,1],
 "weisse-brucke-tonning":["Weiße Brücke (Tönning)","Bascule",5,"Germany","Schleswig-Holstein",54.31465,8.94415,1],
 "west-79th-street-causeway-bridge-miami-eastbound":["West 79th Street Causeway Bridge (Miami), eastbound","Bascule",0,"United States","Florida",25.84796,-80.17129,1],
 "yuanfeng-bridge":["Yuanfeng Bridge","",0,"China","Guangdong",22.53758,113.3595,1]

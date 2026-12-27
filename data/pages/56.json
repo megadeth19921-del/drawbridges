@@ -21,7 +21,7 @@
 "brildraai-briltil":["Brildraai (Briltil)","Swing",0,"Netherlands","Groningen",53.2423,6.38888,1],
 "broadway-bridge-boston":["Broadway Bridge (Boston)","Swing",1,"United States","Massachusetts",42.3447,-71.0599,1],
 "brooks-memorial-bridge-se-17th-street-fort-lauderdale":["Brooks Memorial Bridge (SE 17th Street, Fort Lauderdale)","Bascule",1,"United States","Florida",26.10073,-80.11843,1],
-"brug-850-amsterdam":["Brug 850 (Amsterdam)","Bascule",3,"Netherlands","North Holland",52.32259,4.86419,0],
+"brug-850-amsterdam":["Brug 850 (Amsterdam)","Bascule",5,"Netherlands","North Holland",52.32259,4.86419,1],
 "brug-noordscheschutsluis":["Brug Noordscheschutsluis","Bascule",0,"Netherlands","Drenthe",52.72617,6.53545,1],
 "brug-t-sasje-amersfoort":["Brug 't Sasje (Amersfoort)","Bascule",0,"Netherlands","Utrecht",52.16022,5.38324,1],
 "caronte-railway-swing-bridge":["Caronte Railway Swing Bridge","Swing",0,"France","Provence-Alpes-Cote d'Azur",43.40268,5.02473,1],
@@ -45,7 +45,7 @@
 "galveston-causeway-railroad-bascule":["Galveston Causeway Railroad Bascule","Bascule",1,"United States","Texas",29.2972,-94.8857,1],
 "gemeenlandsvaartbrug-vinkeveen":["Gemeenlandsvaartbrug (Vinkeveen)","Bascule",0,"Netherlands","Utrecht",52.224,4.92807,1],
 "grosvenor-waterside-swing-bridge":["Grosvenor Waterside Swing Bridge","Swing",2,"United Kingdom","England",51.48644,-0.1491,1],
-"guadalupe-river-swing-railroad-bridge-victoria-county-tx":["Guadalupe River Swing Railroad Bridge (Victoria County, TX)","Swing",3,"United States","Texas",28.60709,-96.94613,1],
+"guadalupe-river-swing-railroad-bridge-victoria-county-tx":["Guadalupe River Swing Railroad Bridge (Victoria County, TX)","Swing",5,"United States","Texas",28.60709,-96.94613,1],
 "guldenbrug":["Guldenbrug","Bascule",0,"Netherlands","South Holland",52.00851,4.70496,1],
 "havenbrug-delfzijl":["Havenbrug (Delfzijl)","Bascule",0,"Netherlands","Groningen",53.32881,6.92843,1],
 "havenspoorbrug":["Havenspoorbrug","Bascule",0,"Netherlands","South Holland",51.90373,4.34703,1],
@@ -125,7 +125,7 @@
 "us-12-drawbridge-trail-creek-michigan-city":["US 12 Drawbridge (Trail Creek, Michigan City)","",1,"United States","Indiana",41.72181,-86.89704,1],
 "van-hienenoordbrug":["Van Hienenoordbrug","Bascule",0,"Netherlands","Utrecht",52.18449,5.01904,0],
 "veendijksbrug-veelerveen":["Veendijksbrug (Veelerveen)","Bascule",0,"Netherlands","Groningen",53.05728,7.12482,1],
-"via-leonardo-da-vinci-lift-bridge-vimodrone":["Via Leonardo da Vinci lift bridge (Vimodrone)","Lift",3,"Italy","Lombardy",45.51723,9.27955,0],
+"via-leonardo-da-vinci-lift-bridge-vimodrone":["Via Leonardo da Vinci lift bridge (Vimodrone)","Lift",5,"Italy","Lombardy",45.51723,9.27955,0],
 "viertorenbrug-emmer-compascuum":["Viertorenbrug (Emmer-Compascuum)","Lift",0,"Netherlands","Drenthe",52.78575,7.04457,1],
 "voetgangersbrug-de-draai-oosthem":["Voetgangersbrug De Draai (Oosthem)","Swing",0,"Netherlands","Friesland",53.01633,5.59932,1],
 "waverbrug-waverveen":["Waverbrug (Waverveen)","Bascule",0,"Netherlands","North Holland",52.25306,4.90247,1],
@@ -135,5 +135,5 @@
 "wherespoorbrug-purmerend":["Wherespoorbrug (Purmerend)","Bascule",0,"Netherlands","North Holland",52.5072,4.95727,1],
 "william-pontbrug":["William Pontbrug","Bascule",0,"Netherlands","North Holland",52.43581,4.82606,1],
 "zanesville-canal-railroad-swing-bridge":["Zanesville Canal Railroad Swing Bridge","Swing",0,"United States","Ohio",39.93891,-82.0104,1],
-"zeddebrug-katwoude":["Zeddebrug (Katwoude)","Bascule",3,"Netherlands","North Holland",52.48254,5.02974,0]
+"zeddebrug-katwoude":["Zeddebrug (Katwoude)","Bascule",5,"Netherlands","North Holland",52.48254,5.02974,0]
 }

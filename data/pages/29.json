@@ -84,7 +84,7 @@
 "ponte-ferroviaria-do-canal-sao-goncalo-pelotas":["Ponte ferroviária do Canal São Gonçalo (Pelotas)","Lift",0,"Brazil","Rio Grande do Sul",-31.78822,-52.34528,1],
 "ponte-girevole-della-fogolana-codevigo":["Ponte girevole della Fogolana (Codevigo)","Swing",5,"Italy","Veneto",45.2465,12.14208,1],
 "prinses-amaliabrug-dordrecht":["Prinses Amaliabrug (Dordrecht)","Bascule",0,"Netherlands","South Holland",51.81526,4.69887,1],
-"puente-alsina-buenos-aires":["Puente Alsina (Buenos Aires)","Bascule",3,"Argentina","Buenos Aires",-34.65963,-58.41669,1],
+"puente-alsina-buenos-aires":["Puente Alsina (Buenos Aires)","Bascule",5,"Argentina","Buenos Aires",-34.65963,-58.41669,1],
 "puente-de-treto":["Puente de Treto","Swing",2,"Spain","Cantabria",43.39347,-3.46435,1],
 "retractable-bridge-roosendaal":["Retractable bridge (Roosendaal)","Retractable",0,"Netherlands","North Brabant",51.53926,4.45111,1],
 "ruigeplaatbrug":["Ruigeplaatbrug","Bascule",1,"Netherlands","South Holland",51.90374,4.4485,1],
@@ -106,6 +106,6 @@
 "waterfrontbrug-harderwijk":["Waterfrontbrug (Harderwijk)","Bascule",0,"Netherlands","Gelderland",52.35341,5.62119,1],
 "waverly-bridge-tombigbee-river":["Waverly Bridge (Tombigbee River)","Swing",2,"United States","Mississippi",33.56509,-88.49719,1],
 "wilhelminabrug-leiden":["Wilhelminabrug (Leiden)","Bascule",0,"Netherlands","South Holland",52.15481,4.51389,1],
-"wisconsin-river-railroad-bridge-richland-county-wi-1898":["Wisconsin River Railroad Bridge (Richland County, WI, 1898)","Swing",3,"United States","Wisconsin",43.18193,-90.23155,1],
+"wisconsin-river-railroad-bridge-richland-county-wi-1898":["Wisconsin River Railroad Bridge (Richland County, WI, 1898)","Swing",5,"United States","Wisconsin",43.18193,-90.23155,1],
 "zwanenbrug-rijpwetering":["Zwanenbrug (Rijpwetering)","Bascule",0,"Netherlands","South Holland",52.1805,4.59365,1]
 }
