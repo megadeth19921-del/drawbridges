@@ -1,4 +1,4 @@
-import { filterBridges, filters, isFiltered } from './bridges.js';
+import { filterBridges, filters } from './bridges.js';
 import { byId, el, icon, number, press } from './dom.js';
 import { GONE, typeColor, typeName } from './kinds.js';
 
@@ -24,6 +24,9 @@ const SIZES = [
 let map = null;
 let shown = []; // { bridge, from, to, x, y }
 let counts = []; // for each year how many stood, were built and went
+let estimating = true; // count the bridges without a known year too
+let rough = false; // are there estimates in the counts
+let peak = null; // the year with the most bridges, if there are fewer now
 let year = FIRST;
 let speed = 1;
 let playing = false;
@@ -35,7 +38,7 @@ const button = el('button', { className: 'main', onclick: () => (playing ? pause
 const when = el('b');
 const standing = el('span');
 const facts = el('dl');
-const dated = el('p', { className: 'dated' });
+const note = el('p', { className: 'note' });
 const graph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 const range = el('input', { type: 'range', min: FIRST, max: LAST, step: 1 });
 range.setAttribute('aria-label', 'Year');
@@ -74,18 +77,28 @@ const panel = el(
   speeds,
   closeButton,
   facts,
-  dated,
+  note,
 );
 panel.setAttribute('aria-label', 'Timelapse');
 
-/** Everything the filters let through that has the years it needs. */
+/** Everything the filters let through, with estimates for the years nobody knows. */
 function collect() {
-  const wanted = filterBridges({ castles: isFiltered(), gone: true });
-  shown = wanted
-    .filter(({ built, gone, status }) => built && (status !== GONE || gone))
-    .map(bridge => ({ bridge, from: Number(bridge.built), to: bridge.status === GONE ? Number(bridge.gone) : Infinity }))
-    .filter(({ from }) => from <= LAST)
+  const wanted = filterBridges({ castles: filters.types.has('Antique'), gone: true });
+  const all = wanted.map(bridge => {
+    const { built, gone, status, estimate } = bridge;
+    const known = built && (status !== GONE || gone);
+    return {
+      bridge,
+      known,
+      from: Number(known ? built : estimate?.from),
+      to: status === GONE ? Number(known ? gone : estimate?.to) : Infinity,
+    };
+  });
+  const unknown = all.filter(({ known }) => !known).length;
+  shown = all
+    .filter(({ known, from }) => (known || estimating) && from <= LAST)
     .sort((a, b) => a.from - b.from);
+  rough = estimating && unknown > 0;
   counts = Array.from({ length: LAST - FIRST + 1 }, () => ({ stand: 0, built: 0, went: 0 }));
   let stand = 0;
   for (const { from, to } of shown) {
@@ -98,8 +111,36 @@ function collect() {
     stand += count.built - count.went;
     count.stand = stand;
   }
-  dated.textContent = `${number(shown.length)} of ${number(wanted.length)} bridges have known dates.`;
+  const highest = counts.reduce((best, { stand }, at) => (stand > counts[best].stand ? at : best), 0);
+  // Lost bridges are often missing from the records, so a line that still goes up proves nothing. One that went down does.
+  peak = FIRST + highest <= LAST - 5 && counts[highest].stand >= 20 ? FIRST + highest : null;
+  explain(wanted, unknown);
   drawGraph();
+}
+
+function explain(wanted, unknown) {
+  const texts = [];
+  if (unknown && estimating) {
+    texts.push(
+      `${number(unknown)} of ${number(wanted.length)} have no known date, so I estimated those from similar bridges in the same area.`,
+    );
+  } else if (unknown) texts.push(`Only the ${number(wanted.length - unknown)} with known dates.`);
+  if (wanted.some(({ country }) => country !== 'United States')) {
+    texts.push("Outside the US, most bridges that are gone aren't on record, so the real numbers for earlier years are higher.");
+  }
+  note.replaceChildren(texts.join(' '), ' ');
+  if (unknown) {
+    note.append(
+      el('button', {
+        textContent: estimating ? 'Known dates only' : 'Show all',
+        onclick() {
+          estimating = !estimating;
+          refresh();
+          onRest();
+        },
+      }),
+    );
+  }
 }
 
 function drawGraph() {
@@ -110,8 +151,12 @@ function drawGraph() {
   graph.setAttribute('viewBox', `0 0 ${width} 100`);
   graph.setAttribute('preserveAspectRatio', 'none');
   graph.setAttribute('aria-hidden', 'true');
-  graph.innerHTML = `<clipPath id="so-far"><rect height="100"/></clipPath><path d="${area}"/><path class="past" clip-path="url(#so-far)" d="${area}"/>`;
+  graph.innerHTML = `<clipPath id="so-far"><rect height="100"/></clipPath><path d="${area}"/><path class="past" clip-path="url(#so-far)" d="${area}"/>${peak ? `<line x1="${peak - FIRST}" x2="${peak - FIRST}" y1="0" y2="100"/>` : ''}`;
 }
+
+/** Counts with estimates in them are rounded. */
+const count = amount => number(rough && amount >= 100 ? Math.round(amount / 10) * 10 : amount);
+const change = by => (by ? `${by > 0 ? 'Up' : 'Down'} ${count(Math.abs(by))}` : 'No change');
 
 const stands = ({ from, to }, at) => from <= at && to > at;
 
@@ -133,17 +178,20 @@ function write() {
   }
   const [most] = [...byType].filter(([type]) => type).sort((a, b) => b[1] - a[1]);
   when.textContent = now;
-  standing.textContent = `${number(stand)} standing`;
+  const exact = !rough || now === LAST;
+  standing.textContent = exact ? `${number(stand)} standing` : `About ${count(stand)} standing`;
   const list = [
-    [`Built in the ${decade}s`, number(built)],
-    [`Gone in the ${decade}s`, number(went)],
+    [`Built in the ${decade}s`, count(built)],
+    [`Gone in the ${decade}s`, count(went)],
   ];
+  if (now >= FIRST + 10) list.push([`Since ${now - 10}`, change(stand - counts[now - 10 - FIRST].stand)]);
+  if (peak && now >= peak) list.push(['Most ever', `${count(counts[peak - FIRST].stand)} in ${peak}`]);
   if (most && filters.types.size !== 1) list.push(['Most common', `${typeName(most[0])}, ${Math.round((most[1] / stand) * 100)}%`]);
   facts.replaceChildren(
     ...list.map(([name, value]) => el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value }))),
   );
   if (Number(range.value) !== now) range.value = now;
-  range.setAttribute('aria-valuetext', `${now}, ${number(stand)} standing`);
+  range.setAttribute('aria-valuetext', `${now}, ${standing.textContent}`);
   graph.querySelector('rect').setAttribute('width', Math.max(0.01, year - FIRST));
   range.style.setProperty('--at', (year - FIRST) / (LAST - FIRST));
 }
@@ -222,7 +270,10 @@ function pick(point, reach) {
   return nearest;
 }
 
-const label = ({ name, built, gone, status }) => `${name}, ${status === GONE ? `${built} to ${gone}` : built}`;
+function label({ name, built, gone, status }) {
+  if (status !== GONE) return `${name}, ${built || 'year not known'}`;
+  return `${name}, ${built || gone ? `${built || 'not known'} to ${gone || 'not known'}` : 'years not known'}`;
+}
 
 function frame(time) {
   if (!playing) return;

@@ -86,6 +86,15 @@ export function loadFacts() {
   return facts;
 }
 
+/** Estimates for the bridges without a known year, made by the yearly check. Only for counting, never shown as a bridge's own year. */
+let estimates = null;
+export function loadEstimates() {
+  estimates ??= getJson('data/years.json').then(list => {
+    list.forEach(([index, from, to]) => (bridges[index].estimate = { from, to }));
+  });
+  return estimates;
+}
+
 const words = new Map();
 function searchText(bridge) {
   let text = words.get(bridge);

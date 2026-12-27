@@ -5,6 +5,7 @@ import {
   findBridge,
   isFiltered,
   loadCard,
+  loadEstimates,
   loadFacts,
   placeAddress,
   setFilters,
@@ -170,7 +171,7 @@ async function openTimelapse() {
   const button = byId('open-timelapse');
   if (timelapse) return timelapse.stop();
   button.disabled = true;
-  const [module] = await Promise.all([import('./timelapse.js'), loadFacts(), ready]);
+  const [module] = await Promise.all([import('./timelapse.js'), loadFacts(), loadEstimates(), ready]);
   button.disabled = false;
   if (selected) closeCard();
   if (around) closeNear();
@@ -269,6 +270,10 @@ byId('enter-near')?.addEventListener('click', () => {
 byId('enter-timelapse')?.addEventListener('click', () => {
   enter();
   openTimelapse();
+});
+byId('enter-dashboard')?.addEventListener('click', () => {
+  enter();
+  openDashboard();
 });
 byId('enter-country')?.addEventListener('change', ({ target }) => {
   enter();
