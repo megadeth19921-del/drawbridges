@@ -1,4 +1,4 @@
-import { filterBridges, isFiltered } from './bridges.js';
+import { filterBridges, filters, isFiltered } from './bridges.js';
 import { byId, el, icon, number, press } from './dom.js';
 import { GONE, typeColor, typeName } from './kinds.js';
 
@@ -137,8 +137,8 @@ function write() {
   const list = [
     [`Built in the ${decade}s`, number(built)],
     [`Gone in the ${decade}s`, number(went)],
-    ['Most common', most ? `${typeName(most[0])}, ${Math.round((most[1] / stand) * 100)}%` : 'None yet'],
   ];
+  if (most && filters.types.size !== 1) list.push(['Most common', `${typeName(most[0])}, ${Math.round((most[1] / stand) * 100)}%`]);
   facts.replaceChildren(
     ...list.map(([name, value]) => el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value }))),
   );
