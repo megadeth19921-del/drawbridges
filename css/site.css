@@ -2389,6 +2389,26 @@ dd {
   font-weight: 700;
   text-decoration: none;
 }
+#trend h3 {
+  margin: 34px 0 8px;
+}
+#trend table {
+  margin: 18px 0;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+#trend :is(th, td) {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+#trend td {
+  padding-right: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+}
 #chart {
   margin: 24px 0;
 }

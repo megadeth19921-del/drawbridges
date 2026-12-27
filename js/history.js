@@ -8,14 +8,16 @@ for (const place of document.querySelectorAll('.drawing')) {
   place.append(diagram(place.dataset.type));
 }
 
-const { decades, types } = await (await fetch('../data/trends.json', { cache: 'no-cache' })).json();
+const { us, before, decades, types } = await (await fetch('../data/trends.json', { cache: 'no-cache' })).json();
 
 for (const place of document.querySelectorAll('.drawing')) {
   const count = types[place.dataset.type] ?? 0;
   place.parentElement.querySelector('h3 small').textContent = `${number(count)} on the map`;
 }
 
-/* U.S. bridges built and gone in each full decade */
+for (const place of document.querySelectorAll('[data-us]')) place.textContent = number(us[place.dataset.us]);
+
+/* Every U.S. bridge, by the decade it was built and the decade it went */
 const chart = document.getElementById('chart');
 const make = (name, className, text = '') => {
   const node = document.createElement(name);
@@ -23,12 +25,15 @@ const make = (name, className, text = '') => {
   node.textContent = text;
   return node;
 };
-const full = decades.filter(([decade]) => decade + 9 < new Date().getFullYear());
-const top = Math.max(...full.flatMap(([, built, gone]) => [built, gone]));
+const all = [
+  ['Before 1850', '<1850', ...before],
+  ...decades.map(([decade, built, gone]) => [`${decade}s`, `${decade}s`, built, gone]),
+];
+const top = Math.max(...all.flatMap(([, , built, gone]) => [built, gone]));
 const key = make('p', 'key');
 key.append(make('i', 'built'), 'Built', make('i', 'gone'), 'Gone');
 const bars = make('div', 'columns');
-for (const [decade, built, gone] of full) {
+for (const [when, label, built, gone] of all) {
   const group = make('button', 'column');
   group.type = 'button';
   const pair = make('span', 'pair');
@@ -37,8 +42,8 @@ for (const [decade, built, gone] of full) {
     bar.style.height = `${(amount / top) * 100}%`;
     pair.append(bar);
   }
-  group.append(pair, make('span', 'when-built', `${decade}s`));
-  hint(group, `${decade}s: about ${number(built)} built, ${number(gone)} gone`);
+  group.append(pair, make('span', 'when-built', label));
+  hint(group, `${when}: ${number(built)} built, ${number(gone)} gone`);
   bars.append(group);
 }
 chart.append(key, bars);
