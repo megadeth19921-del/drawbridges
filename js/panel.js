@@ -202,7 +202,7 @@ function nextToView(all, count) {
 export function showViewed(on, options) {
   const box = byId('viewed');
   if (!box) return;
-  const all = on ? filterBridges({ anyView: true }) : [];
+  const all = on && !filters.text.trim() ? filterBridges({ anyView: true }) : []; // while searching, the results come first
   box.hidden = !all.length;
   if (!all.length) return;
   const done = all.filter(bridge => viewed.has(bridge.slug)).length;
@@ -229,7 +229,7 @@ export function showViewed(on, options) {
   box.querySelector('h3').hidden = !next.length;
 }
 
-/** Lists the bridges in view, or every match while searching. */
+/** Lists the bridges in view, or every match while searching. Not while the whole map is in view. */
 export function showList(shown, map, { onPick, onPoint }) {
   const text = filters.text.trim();
   const { only } = filters;
@@ -240,7 +240,10 @@ export function showList(shown, map, { onPick, onPoint }) {
       : plainFirst(map ? map.inView(shown) : shown);
   const length = only ? listed.length : LIST_LENGTH;
   const total = number(listed.length);
-  byId('in-view').hidden = only?.size === 0;
+  /* The first 80 names out of thousands help nobody, so the list waits for a search, a filter or a closer look */
+  const useful = listed.length > 0 && (text || isFiltered() || listed.length <= LIST_LENGTH);
+  byId('in-view').hidden = !useful;
+  byId('list').hidden = !useful;
   byId('in-view').textContent = text
     ? `${total} found`
     : only
