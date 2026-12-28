@@ -12,8 +12,8 @@ import {
 } from './bridges.js';
 import { byId, debounce, press } from './dom.js';
 import { createMap } from './map.js';
-import { buildPanel, PATHS, showCount, showList, syncPanel } from './panel.js';
-import { isSaved, isSignedIn, link, loadSaved, loadShared, onSaved, savedList, setSaved, shareSaved, signIn } from './saved.js';
+import { buildPanel, PATHS, showCount, showList, showViewed, syncPanel } from './panel.js';
+import { isSaved, isSignedIn, link, loadSaved, loadShared, onSaved, savedList, setSaved, setViewed, shareSaved, signIn } from './saved.js';
 import { share } from './share.js';
 import { foldSidebar } from './sidebar.js';
 
@@ -43,6 +43,8 @@ const listBridges = () => {
   showList(timelapse ? timelapse.standingNow() : shown, map, { onPick: pick, onPoint: prepareCard });
 };
 
+const updateViewed = () => showViewed(isSignedIn(), { onPick: pick, onPoint: prepareCard });
+
 function applyFilters({ zoom = false } = {}) {
   if (mine && !filters.only) endSaved();
   shown = filterBridges();
@@ -50,6 +52,7 @@ function applyFilters({ zoom = false } = {}) {
   map?.show(shown);
   timelapse?.refresh();
   listBridges();
+  updateViewed();
   if (zoom && shown.length) isFiltered() ? map?.fit(shown) : map?.showWorld();
 }
 
@@ -76,6 +79,7 @@ async function openCard(bridge, { move = true } = {}) {
   byId('card').hidden = false;
   byId('side').scrollTop = 0;
   foldSidebar(false);
+  if (hasPages) setViewed(bridge);
 }
 
 function closeCard({ stay = false } = {}) {
@@ -87,7 +91,8 @@ function closeCard({ stay = false } = {}) {
   if (!stay) history.replaceState(null, '', restAddress());
   document.title = homeTitle;
   map?.select(null);
-  listBridges();
+  if (filters.viewed) applyFilters();
+  else listBridges();
 }
 
 const pick = bridge => openCard(bridge);
@@ -206,6 +211,8 @@ function openSaved() {
 
 /* Keeps the button, the bar and the map in step with the account */
 onSaved(() => {
+  if (selected) setViewed(selected);
+  updateViewed();
   const button = byId('open-saved');
   if (!button) return;
   const saved = savedList();
@@ -353,6 +360,13 @@ byId('open-dashboard').addEventListener('click', openDashboard);
 byId('open-timelapse').addEventListener('click', openTimelapse);
 byId('tell')?.addEventListener('click', () => tell());
 byId('open-saved')?.addEventListener('click', openSaved);
+for (const button of document.querySelectorAll('[data-viewed]')) {
+  button.addEventListener('click', () => {
+    filters.viewed = filters.viewed === button.dataset.viewed ? '' : button.dataset.viewed;
+    syncPanel();
+    applyFilters({ zoom: true });
+  });
+}
 byId('share-saved')?.addEventListener('click', async ({ currentTarget: button }) => {
   button.disabled = true;
   try {

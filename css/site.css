@@ -521,18 +521,19 @@ dialog {
 }
 
 /* List */
-#list {
+#list,
+#next {
   border-top: 1px solid var(--edge);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#list li {
+:is(#list, #next) li {
   border-bottom: 1px solid var(--line);
 }
-#list button {
+:is(#list, #next) button {
   display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
+  grid-template-columns: 12px minmax(0, 1fr) auto;
   gap: 0 12px;
   width: 100%;
   padding: 9px 0;
@@ -540,21 +541,21 @@ dialog {
   background: none;
   text-align: left;
 }
-#list button:hover b {
+:is(#list, #next) button:hover b {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#list i {
+:is(#list, #next) i {
   width: 12px;
   height: 12px;
   margin-top: 6px;
   border-radius: 50%;
 }
-#list b {
+:is(#list, #next) b {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-#list small {
+:is(#list, #next) small {
   grid-column: 2;
   color: var(--quiet);
   font-size: 14px;
@@ -2096,19 +2097,18 @@ dd {
   font-size: 14px;
 }
 
-/* The top row: one button at each end and Share in the middle */
+/* The top row: the way back at the left, the rest together at the right */
 .trail,
 #card .bar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
 }
 .trail .home,
 #card .bar > button:first-child {
   justify-self: start;
 }
-.trail .end,
-#card .bar > button:last-child {
+.trail .end {
   justify-self: end;
 }
 #share,
@@ -2124,7 +2124,8 @@ dd {
 }
 .copied {
   position: absolute;
-  left: 100%;
+  right: 100%;
+  align-self: center;
   color: var(--quiet);
   font-size: 14px;
   white-space: nowrap;
@@ -2132,7 +2133,10 @@ dd {
 
 /* Saved bridges */
 #card .keep {
+  position: relative;
   display: flex;
+  gap: 4px;
+  margin-right: -10px;
 }
 #card .save[aria-pressed='true'] {
   color: var(--sign);
@@ -2199,7 +2203,17 @@ dd {
 .trail .end {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
+  margin-right: -10px;
+}
+/* Plain icons in one row, like Share */
+.trail .hub {
+  width: 44px;
+  padding: 0;
+  border: 0;
+}
+.trail .hub:hover {
+  background: var(--shade);
 }
 .acct {
   display: inline-flex;
@@ -2215,6 +2229,63 @@ dd {
 /* Until it is known whether someone is signed in */
 html:not(.open) .acct {
   visibility: hidden;
+}
+
+/* Which bridges a signed-in visitor has viewed */
+#viewed h2 {
+  display: flex;
+  justify-content: space-between;
+}
+#viewed progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: var(--edge);
+  overflow: hidden;
+}
+#viewed progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+#viewed progress::-webkit-progress-value {
+  background: var(--sign);
+}
+#viewed progress::-moz-progress-bar {
+  background: var(--sign);
+}
+#viewed .sum {
+  margin: 8px 0 12px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+#viewed .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#viewed .actions button {
+  height: 42px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+#viewed .actions button[aria-pressed='true'] {
+  border-color: var(--sign);
+  background: var(--sign);
+  color: var(--on-sign);
+}
+#viewed h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+.tick {
+  width: 6px;
+  height: 11px;
+  margin: 4px 4px 0;
+  border: solid var(--quiet);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 /* Signing in without leaving the map */

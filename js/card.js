@@ -91,10 +91,11 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSav
         el(
           'div',
           { className: 'keep' },
+          copied,
           onSave && Object.assign(small('save', 'Save', () => onSave(!isSaved(bridge), copied)), { className: 'save' }),
-          small('share', 'Share', () => share(bridge.name, address, copied), copied),
+          small('share', 'Share', () => share(bridge.name, address, copied)),
+          small('zoom', 'Zoom in', onZoom),
         ),
-        small('zoom', 'Zoom in', onZoom),
       ),
       el('h2', { textContent: bridge.name }),
       el('p', { className: 'where' }, onTell ? el('a', { href: placeAddress(bridge), textContent: place }) : place),

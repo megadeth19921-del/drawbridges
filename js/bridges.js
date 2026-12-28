@@ -129,12 +129,16 @@ const noFilters = () => ({
   types: new Set(),
   statuses: new Set(),
   only: null, // a saved or shared list, as slug and place in the list
+  viewed: '', // 'yes' or 'no': only the bridges the visitor has or hasn't opened
 });
+
+/** Bridges a signed-in visitor has opened, the last one first. */
+export const viewed = new Set();
 
 export const filters = noFilters();
 export const setFilters = changes => Object.assign(filters, noFilters(), changes);
 
-export const isFiltered = () =>
+const isNarrowed = () =>
   Boolean(
     filters.text.trim() ||
     filters.country ||
@@ -146,17 +150,24 @@ export const isFiltered = () =>
     filters.statuses.size ||
     filters.only,
   );
+export const isFiltered = () => isNarrowed() || Boolean(filters.viewed);
 
 /**
  * Castle drawbridges stay out of sight until something is filtered, or when `castles` asks for them.
  * Vanished bridges need the status filter, a range of years or a list that has them, or `gone`.
+ * `anyView` leaves out whether the visitor has opened them.
  */
-export function filterBridges({ castles = isFiltered(), gone = Boolean(filters.from || filters.to || filters.only) } = {}) {
+export function filterBridges({
+  castles = isNarrowed(),
+  gone = Boolean(filters.from || filters.to || filters.only),
+  anyView = !filters.viewed,
+} = {}) {
   const { country, region, carries, from, to, types: wantedTypes, statuses, only } = filters;
   const wantedWords = fold(filters.text).split(/\s+/).filter(Boolean);
   return bridges.filter(
     bridge =>
       (!only || only.has(bridge.slug)) &&
+      (anyView || viewed.has(bridge.slug) === (filters.viewed === 'yes')) &&
       (statuses.size ? statuses.has(bridge.status) : gone || bridge.status !== GONE) &&
       (wantedTypes.size ? wantedTypes.has(bridge.type) : castles || !isAntique(bridge)) &&
       (!country || bridge.country === country) &&

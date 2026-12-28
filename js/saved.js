@@ -1,4 +1,4 @@
-import { findBridge } from './bridges.js';
+import { findBridge, viewed } from './bridges.js';
 
 /* The bridges somebody saved to their account. Only the website has accounts, any other copy never loads this. */
 const PENDING = 'drawbridges-save';
@@ -41,7 +41,10 @@ export async function loadSaved() {
   const { call, me } = await account();
   person = (await me()).person;
   if (person) {
-    const saved = await call('saved');
+    const [saved, seen] = await Promise.all([call('saved'), call('viewed').catch(() => ({ slugs: [] }))]);
+    const opened = [...viewed]; // while this was loading
+    viewed.clear();
+    for (const slug of [...opened, ...seen.slugs]) viewed.add(slug);
     slugs = saved.bridges.map(({ slug }) => slug);
     link = saved.link;
     const waiting = remembered();
@@ -49,6 +52,22 @@ export async function loadSaved() {
     if (waiting && !isSaved(waiting)) await setSaved(waiting, true).catch(() => {});
   }
   tellAll();
+}
+
+/** Counts a bridge as viewed. Only for people who are signed in. */
+export async function setViewed(bridge) {
+  if (!person || viewed.has(bridge.slug)) return;
+  const before = [...viewed];
+  viewed.clear();
+  for (const slug of [bridge.slug, ...before]) viewed.add(slug);
+  tellAll();
+  try {
+    const { call } = await account();
+    await call('viewed', { slug: bridge.slug });
+  } catch {
+    viewed.delete(bridge.slug);
+    tellAll();
+  }
 }
 
 /** Shows at once. If the server says no, it goes back. */
@@ -85,7 +104,7 @@ export async function signIn(bridge, next = () => {}) {
   }
   openSignIn({
     title: bridge ? 'Save this bridge' : 'Saved bridges',
-    about: 'Sign in to save bridges and share your list. New here? Signing in makes your account.',
+    about: "Sign in to save bridges, share your list and keep track of the ones you've viewed. New here? Signing in makes your account.",
     google,
     passkey: true,
     async done() {

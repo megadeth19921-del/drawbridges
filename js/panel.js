@@ -1,4 +1,4 @@
-import { bridges, countBy, filters, isAntique, isFiltered, isStanding, types } from './bridges.js';
+import { bridges, countBy, filterBridges, filters, isAntique, isFiltered, isStanding, types, viewed } from './bridges.js';
 import { diagram } from './diagram.js';
 import { hint } from './hint.js';
 import { byId, el, fold, number, press, toggle } from './dom.js';
@@ -126,6 +126,7 @@ export function syncPanel() {
     press(button, filters.types.has(type));
     if (filters.types.has(type)) button.hidden = false;
   });
+  for (const button of document.querySelectorAll('[data-viewed]')) press(button, filters.viewed === button.dataset.viewed);
 }
 
 export function showCount(found) {
@@ -158,6 +159,64 @@ function byRelevance(text) {
   return (a, b) => rank(a) - rank(b);
 }
 
+function row(bridge, { onPick, onPoint }) {
+  const dot = el('i');
+  dot.style.background = dotColor(bridge);
+  const status = bridge.status === WORKING ? '' : STATUSES[bridge.status].label.toLowerCase();
+  const line = [bridge.type || 'Type not confirmed', status, bridge.region, bridge.country].filter(Boolean).join(', ');
+  return el(
+    'li',
+    {},
+    el(
+      'button',
+      { onclick: () => onPick(bridge), onpointerenter: () => onPoint(bridge) },
+      dot,
+      el('b', { textContent: bridge.name }),
+      viewed.has(bridge.slug) ? el('span', { className: 'tick', role: 'img', ariaLabel: 'Viewed', title: 'Viewed' }) : null,
+      el('small', { textContent: line }),
+    ),
+  );
+}
+
+/** The ones not viewed yet that are closest to the last one viewed. Before the first, the picks from the first page. */
+function nextToView(all, count) {
+  const left = all.filter(bridge => !viewed.has(bridge.slug));
+  const last = bridges.find(bridge => bridge.slug === viewed.values().next().value);
+  if (!last) {
+    const picks = [...document.querySelectorAll('#picks a')].map(({ href }) => href.split(/[/#]/).pop());
+    const rank = bridge => (picks.includes(bridge.slug) ? 0 : 1);
+    return plainFirst(left).sort((a, b) => rank(a) - rank(b)).slice(0, count);
+  }
+  const narrow = Math.cos((last.lat * Math.PI) / 180);
+  const distance = ({ lat, lon }) => Math.hypot(lat - last.lat, (((lon - last.lon + 540) % 360) - 180) * narrow);
+  return left
+    .map(bridge => [distance(bridge), bridge])
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, count)
+    .map(([, bridge]) => bridge);
+}
+
+/** How many of the bridges on the map the visitor has viewed, and what to view next. */
+export function showViewed(on, options) {
+  const box = byId('viewed');
+  if (!box) return;
+  const all = on ? filterBridges({ anyView: true }) : [];
+  box.hidden = !all.length;
+  if (!all.length) return;
+  const done = all.filter(bridge => viewed.has(bridge.slug)).length;
+  const share = (done / all.length) * 100;
+  box.querySelector('.share').textContent = `${share < 10 && done ? Math.max(0.1, Math.floor(share * 10) / 10) : Math.floor(share)}%`;
+  Object.assign(box.querySelector('progress'), { max: all.length, value: done });
+  box.querySelector('.sum').textContent = `${number(done)} of ${number(all.length)} bridges`;
+  for (const button of box.querySelectorAll('[data-viewed]')) {
+    const left = button.dataset.viewed === 'yes' ? done : all.length - done;
+    button.disabled = !left && filters.viewed !== button.dataset.viewed;
+  }
+  const next = nextToView(all, 3);
+  byId('next').replaceChildren(...next.map(bridge => row(bridge, options)));
+  box.querySelector('h3').hidden = !next.length;
+}
+
 /** Lists the bridges in view, or every match while searching. */
 export function showList(shown, map, { onPick, onPoint }) {
   const text = filters.text.trim();
@@ -178,24 +237,6 @@ export function showList(shown, map, { onPick, onPoint }) {
       ? `On the map now: ${LIST_LENGTH} of ${total}`
       : `On the map now: ${total}`;
   byId('list').replaceChildren(
-    ...listed.slice(0, length).map(bridge => {
-      const dot = el('i');
-      dot.style.background = dotColor(bridge);
-      const status = bridge.status === WORKING ? '' : STATUSES[bridge.status].label.toLowerCase();
-      const line = [bridge.type || 'Type not confirmed', status, bridge.region, bridge.country]
-        .filter(Boolean)
-        .join(', ');
-      return el(
-        'li',
-        {},
-        el(
-          'button',
-          { onclick: () => onPick(bridge), onpointerenter: () => onPoint(bridge) },
-          dot,
-          el('b', { textContent: bridge.name }),
-          el('small', { textContent: line }),
-        ),
-      );
-    }),
+    ...listed.slice(0, length).map(bridge => row(bridge, { onPick, onPoint })),
   );
 }
