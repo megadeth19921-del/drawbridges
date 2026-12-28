@@ -2284,19 +2284,43 @@ html:not(.open) .acct {
   display: none;
 }
 #viewed .steps li {
-  padding: 5px 0;
-  border: 1px solid var(--edge);
-  border-radius: 2px;
   color: var(--quiet);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+#viewed .steps .badge {
+  display: block;
+  width: 100%;
+  max-width: 48px;
+  margin: 0 auto 2px;
+}
 #viewed .steps .done {
-  border-color: var(--sign);
-  background: var(--sign);
-  color: var(--on-sign);
+  color: var(--ink);
   font-weight: 700;
+}
+.badge {
+  fill: #111;
+}
+.badge .sign {
+  fill: var(--sign);
+}
+.badge .wave {
+  fill: none;
+  stroke: #111;
+  stroke-width: 2.6;
+}
+/* Not reached yet */
+.steps li:not(.done) .badge {
+  fill: var(--bar);
+}
+.steps li:not(.done) .sign {
+  fill: none;
+  stroke: var(--bar);
+  stroke-width: 2;
+}
+.steps li:not(.done) .wave {
+  stroke: var(--bar);
 }
 .cheer {
   position: fixed;
@@ -2311,6 +2335,11 @@ html:not(.open) .acct {
   text-align: center;
   transform: translateX(-50%);
   animation: cheer 0.35s ease-out;
+}
+.cheer .badge {
+  display: block;
+  width: 116px;
+  margin: 0 auto 6px;
 }
 .cheer b {
   color: var(--sign);

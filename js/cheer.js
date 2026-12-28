@@ -1,9 +1,11 @@
+import { badge, openBadge } from './badge.js';
 import { bridges, isStanding, viewed } from './bridges.js';
 import { el, number } from './dom.js';
 import { TYPES } from './kinds.js';
 
 /* Milestones for people who keep track of the bridges they have viewed. They count the whole map, not a filter. */
 const STEPS = [1, 5, 10, 25, 50, 75, 100];
+const PAPER = { 1: 70, 5: 100, 10: 130, 25: 170, 50: 230, 75: 310, 100: 460 }; // more confetti every time
 const all = bridges.filter(isStanding);
 export const steps = STEPS.map(percent => ({ percent, needed: Math.ceil((all.length * percent) / 100) }));
 export const countViewed = () => all.filter(({ slug }) => viewed.has(slug)).length;
@@ -16,16 +18,20 @@ export function cheer(before, after) {
   if (!step) return;
   const last = step.percent === 100;
   note?.remove();
+  const sign = badge(step.percent);
   note = el(
     'div',
     { className: 'cheer', role: 'status' },
+    sign,
     el('b', { textContent: `${step.percent}%` }),
     el('p', { textContent: last ? `You've viewed all ${number(all.length)} bridges.` : `You've viewed ${number(after)} bridges.` }),
   );
   const shown = note;
   document.body.append(shown);
-  setTimeout(() => shown.remove(), last ? 12_000 : 6000);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(last ? 420 : 160);
+  setTimeout(() => shown.remove(), last ? 12_000 : 7000);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  openBadge(sign, step.percent);
+  confetti(PAPER[step.percent]);
 }
 
 /** Paper in the colors of the bridge types, thrown up from both lower corners. */

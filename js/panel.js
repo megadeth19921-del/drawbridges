@@ -1,3 +1,4 @@
+import { badge } from './badge.js';
 import { bridges, countBy, filterBridges, filters, isAntique, isFiltered, isStanding, types, viewed } from './bridges.js';
 import { steps } from './cheer.js';
 import { diagram } from './diagram.js';
@@ -216,7 +217,7 @@ export function showViewed(on, options) {
   box.querySelector('.steps').hidden = !whole;
   box.querySelector('.steps').replaceChildren(
     ...steps.map(({ percent, needed }) =>
-      el('li', { className: done >= needed ? 'done' : '', title: `${number(needed)} bridges`, textContent: `${percent}%` }),
+      el('li', { className: done >= needed ? 'done' : '', title: `${number(needed)} bridges` }, badge(percent), `${percent}%`),
     ),
   );
   for (const button of box.querySelectorAll('[data-viewed]')) {
