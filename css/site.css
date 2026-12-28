@@ -2136,7 +2136,12 @@ dd {
   position: relative;
   display: flex;
   gap: 4px;
-  margin-right: -10px;
+  margin-right: 2px; /* Share stays in the same place as on the map */
+}
+@media (max-width: 760px) {
+  #card .keep {
+    margin-right: -2px;
+  }
 }
 #card .save[aria-pressed='true'] {
   color: var(--sign);
