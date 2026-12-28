@@ -1286,6 +1286,13 @@ dd {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+#timelapse .note a {
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+#timelapse .note button + a {
+  margin-left: 18px;
+}
 .in-time .maplibregl-ctrl-bottom-right,
 .in-time #map-note {
   bottom: var(--timelapse, 0);
@@ -2264,6 +2271,75 @@ html:not(.open) .acct {
   margin: 8px 0 12px;
   color: var(--quiet);
   font-size: 15px;
+}
+#viewed .steps {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+#viewed .steps[hidden] {
+  display: none;
+}
+#viewed .steps li {
+  padding: 5px 0;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  color: var(--quiet);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+#viewed .steps .done {
+  border-color: var(--sign);
+  background: var(--sign);
+  color: var(--on-sign);
+  font-weight: 700;
+}
+.cheer {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 30;
+  padding: 16px 30px 18px;
+  border: 1px solid var(--sign);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 45%);
+  text-align: center;
+  transform: translateX(-50%);
+  animation: cheer 0.35s ease-out;
+}
+.cheer b {
+  color: var(--sign);
+  font-size: 44px;
+  font-stretch: 112%;
+  line-height: 1.1;
+}
+.cheer p {
+  margin: 4px 0 0;
+  white-space: nowrap;
+}
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@keyframes cheer {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cheer {
+    animation: none;
+  }
 }
 #viewed .actions {
   display: grid;

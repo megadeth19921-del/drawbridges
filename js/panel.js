@@ -1,4 +1,5 @@
 import { bridges, countBy, filterBridges, filters, isAntique, isFiltered, isStanding, types, viewed } from './bridges.js';
+import { steps } from './cheer.js';
 import { diagram } from './diagram.js';
 import { hint } from './hint.js';
 import { byId, el, fold, number, press, toggle } from './dom.js';
@@ -207,7 +208,17 @@ export function showViewed(on, options) {
   const share = (done / all.length) * 100;
   box.querySelector('.share').textContent = `${share < 10 && done ? Math.max(0.1, Math.floor(share * 10) / 10) : Math.floor(share)}%`;
   Object.assign(box.querySelector('progress'), { max: all.length, value: done });
-  box.querySelector('.sum').textContent = `${number(done)} of ${number(all.length)} bridges`;
+  /* The milestones count the whole map, so they step aside while something is filtered */
+  const whole = all.length === standing.length;
+  const goal = whole && steps.find(({ needed }) => done < needed);
+  box.querySelector('.sum').textContent =
+    `${number(done)} of ${number(all.length)} bridges` + (goal ? `, ${number(goal.needed - done)} more to reach ${goal.percent}%` : '');
+  box.querySelector('.steps').hidden = !whole;
+  box.querySelector('.steps').replaceChildren(
+    ...steps.map(({ percent, needed }) =>
+      el('li', { className: done >= needed ? 'done' : '', title: `${number(needed)} bridges`, textContent: `${percent}%` }),
+    ),
+  );
   for (const button of box.querySelectorAll('[data-viewed]')) {
     const left = button.dataset.viewed === 'yes' ? done : all.length - done;
     button.disabled = !left && filters.viewed !== button.dataset.viewed;

@@ -8,6 +8,7 @@ const account = () => import('/a/account.js');
 const listeners = [];
 
 let person = null;
+let counted = false; // once the viewed bridges are known
 let slugs = [];
 export let link = '';
 
@@ -42,9 +43,9 @@ export async function loadSaved() {
   person = (await me()).person;
   if (person) {
     const [saved, seen] = await Promise.all([call('saved'), call('viewed').catch(() => ({ slugs: [] }))]);
-    const opened = [...viewed]; // while this was loading
     viewed.clear();
-    for (const slug of [...opened, ...seen.slugs]) viewed.add(slug);
+    for (const slug of seen.slugs) viewed.add(slug);
+    counted = true;
     slugs = saved.bridges.map(({ slug }) => slug);
     link = saved.link;
     const waiting = remembered();
@@ -54,9 +55,9 @@ export async function loadSaved() {
   tellAll();
 }
 
-/** Counts a bridge as viewed. Only for people who are signed in. */
+/** Counts a bridge as viewed. Only for people who are signed in. True when it's a new one. */
 export async function setViewed(bridge) {
-  if (!person || viewed.has(bridge.slug)) return;
+  if (!person || !counted || viewed.has(bridge.slug)) return false;
   const before = [...viewed];
   viewed.clear();
   for (const slug of [bridge.slug, ...before]) viewed.add(slug);
@@ -64,9 +65,11 @@ export async function setViewed(bridge) {
   try {
     const { call } = await account();
     await call('viewed', { slug: bridge.slug });
+    return true;
   } catch {
     viewed.delete(bridge.slug);
     tellAll();
+    return false;
   }
 }
 

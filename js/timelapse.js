@@ -141,6 +141,7 @@ function explain(wanted, unknown) {
       }),
     );
   }
+  note.append(el('a', { href: 'history/', textContent: 'History' }));
 }
 
 function drawGraph() {

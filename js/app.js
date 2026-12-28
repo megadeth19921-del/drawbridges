@@ -10,6 +10,7 @@ import {
   placeAddress,
   setFilters,
 } from './bridges.js';
+import { cheer, countViewed } from './cheer.js';
 import { byId, debounce, press } from './dom.js';
 import { createMap } from './map.js';
 import { buildPanel, PATHS, showCount, showList, showViewed, syncPanel } from './panel.js';
@@ -79,7 +80,7 @@ async function openCard(bridge, { move = true } = {}) {
   byId('card').hidden = false;
   byId('side').scrollTop = 0;
   foldSidebar(false);
-  if (hasPages) setViewed(bridge);
+  if (hasPages) view(bridge);
 }
 
 function closeCard({ stay = false } = {}) {
@@ -96,6 +97,11 @@ function closeCard({ stay = false } = {}) {
 }
 
 const pick = bridge => openCard(bridge);
+
+async function view(bridge) {
+  const before = countViewed();
+  if (await setViewed(bridge)) cheer(before, countViewed());
+}
 
 /** Fetches the facts and the photo of a bridge that is likely to be opened next. */
 async function prepareCard(bridge) {
@@ -211,7 +217,7 @@ function openSaved() {
 
 /* Keeps the button, the bar and the map in step with the account */
 onSaved(() => {
-  if (selected) setViewed(selected);
+  if (selected) view(selected);
   updateViewed();
   const button = byId('open-saved');
   if (!button) return;
