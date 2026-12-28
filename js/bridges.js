@@ -5,7 +5,7 @@ const CARD_FILES = 64;
 
 /* Browsers check for a newer file each time, so the list and the facts always belong together. */
 const getJson = path =>
-  fetch(path, { cache: 'no-cache' }).then(response => {
+  fetch(new URL(`../${path}`, import.meta.url), { cache: 'no-cache' }).then(response => {
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
   });

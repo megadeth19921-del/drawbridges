@@ -12,6 +12,33 @@ export function badge(percent) {
   return svg;
 }
 
+/** A badge as a picture, for people who want it as their account icon. */
+export function paintBadge(percent, size = 160) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const pen = canvas.getContext('2d');
+  pen.fillStyle = '#231e2b';
+  pen.fillRect(0, 0, size, size);
+  const scale = (size / 64) * 0.94;
+  const edge = (size - 64 * scale) / 2;
+  for (const node of badge(percent).querySelectorAll('path, circle')) {
+    const [, angle = 0, x = 0, y = 0] = /rotate\((\S+) (\S+) (\S+)\)/.exec(node.getAttribute('transform')) ?? [];
+    const shape = new Path2D(node.getAttribute('d') ?? undefined);
+    if (node.localName === 'circle') shape.arc(node.getAttribute('cx'), node.getAttribute('cy'), node.getAttribute('r'), 0, 7);
+    pen.setTransform(scale, 0, 0, scale, edge, edge);
+    pen.translate(x, y);
+    pen.rotate((angle * Math.PI) / 180);
+    pen.translate(-x, -y);
+    pen.fillStyle = node.matches('.sign') ? '#ffcd00' : '#111';
+    pen.strokeStyle = '#111';
+    pen.lineWidth = 2.6;
+    if (node.matches('.wave')) pen.stroke(shape);
+    else pen.fill(shape);
+  }
+  return canvas;
+}
+
 /** Opens the bridge on a badge from where the milestone before it stopped. */
 export function openBadge(svg, percent) {
   const tiers = Object.keys(OPEN).map(Number);
