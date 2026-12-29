@@ -1,4 +1,5 @@
 import { el, icon } from './dom.js';
+import { accountEmail } from './saved.js';
 
 /* The comment and report form. It sends an email. */
 const ADDRESS = 'kevin@kevinkrzynowek.com';
@@ -76,6 +77,7 @@ export function openNote(about) {
   form.hidden = false;
   postLine.hidden = !bridge;
   nameLine.hidden = !bridge || !post.checked;
+  email.value ||= accountEmail();
   say.textContent = '';
   note.showModal();
   words.focus();

@@ -13,6 +13,7 @@ let slugs = [];
 export let link = '';
 
 export const isSignedIn = () => Boolean(person);
+export const accountEmail = () => person?.email ?? '';
 export const isSaved = bridge => slugs.includes(bridge.slug);
 /** The saved bridges as slug and place in the list, the last one saved first. */
 export const savedList = () => toList(slugs);
