@@ -33,6 +33,7 @@
 "danville-swing-railroad-bridge-benton-county-tn":["Danville Swing Railroad Bridge (Benton County, TN)","Swing",1,"United States","Tennessee",36.29944,-87.95306,1],
 "darien-river-bridge-mcintosh-county-ga":["Darien River Bridge (McIntosh County, GA)","Swing",1,"United States","Georgia",31.36753,-81.43578,1],
 "deep-river-bridge-wahkiakum-county-wa":["Deep River Bridge (Wahkiakum County, WA)","Bascule",1,"United States","Washington",46.33496,-123.69946,1],
+"delden-lock-bascule-bridge":["Delden lock bascule bridge","Bascule",5,"Netherlands","Overijssel",52.24632,6.6769,1],
 "doesbrug-leiderdorp":["Doesbrug (Leiderdorp)","Bascule",0,"Netherlands","South Holland",52.14224,4.53133,1],
 "doesmolenbrug":["Doesmolenbrug","Bascule",0,"Netherlands","South Holland",52.1609,4.56261,1],
 "east-coast-boardwalk-bascule-bridge-east":["East Coast Boardwalk Bascule Bridge (East)","Bascule",0,"Hong Kong","Eastern District",22.29415,114.20504,1],
@@ -141,5 +142,6 @@
 "willemsbrug-schiedam":["Willemsbrug (Schiedam)","Bascule",4,"Netherlands","South Holland",51.90951,4.40343,1],
 "winona-swing-railroad-bridge-winona-county-mn":["Winona Swing Railroad Bridge (Winona County, MN)","Swing",1,"United States","Minnesota",44.06201,-91.63594,1],
 "wisconsin-river-railroad-bridge-spring-green-wi":["Wisconsin River Railroad Bridge (Spring Green, WI)","Swing",1,"United States","Wisconsin",43.17406,-90.03363,1],
+"zuidweg-drawbridge-3-rijpwetering":["Zuidweg drawbridge 3 (Rijpwetering)","Bascule",5,"Netherlands","South Holland",52.18591,4.58795,1],
 "zuivelbrug-ghent":["Zuivelbrug (Ghent)","Swing",4,"Belgium","Flanders",51.05761,3.72422,1]
 }

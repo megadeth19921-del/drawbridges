@@ -40,6 +40,7 @@
 "first-nsm-bridge":["First NSM bridge","Bascule",1,"Netherlands","North Holland",52.4016,4.9001,1],
 "flushing-bridge-northern-boulevard-1939":["Flushing Bridge (Northern Boulevard, 1939)","Bascule",1,"United States","New York",40.7627,-73.83595,1],
 "fourth-street-bridge-racine":["Fourth Street Bridge (Racine)","Swing",1,"United States","Wisconsin",42.72917,-87.78528,1],
+"galgeheech-bridge-rinsumageast":["Galgeheech bridge (Rinsumageast)","",4,"Netherlands","Friesland",53.29232,5.94192,1],
 "gezhouba-lock-no-3-lift-bridge":["Gezhouba Lock No. 3 Lift Bridge","Lift",2,"China","Hubei",30.73517,111.28492,1],
 "grassy-sound-railroad-drawbridge-wildwood-branch":["Grassy Sound Railroad Drawbridge (Wildwood Branch)","Bascule",1,"United States","New Jersey",39.00787,-74.82977,1],
 "guangji-bridge":["Guangji Bridge","Pontoon",0,"China","Guangdong",23.66537,116.65018,1],
@@ -111,6 +112,7 @@
 "schinkelbrug-metro-bridge-brug-1647":["Schinkelbrug metro bridge (Brug 1647)","Bascule",0,"Netherlands","North Holland",52.33785,4.84701,1],
 "seneca-railroad-bridge-illinois-river":["Seneca Railroad Bridge (Illinois River)","Lift",0,"United States","Illinois",41.30611,-88.58578,1],
 "siesta-drive-bridge-sarasota":["Siesta Drive Bridge (Sarasota)","Bascule",0,"United States","Florida",27.30271,-82.54531,1],
+"southwold-railway-swing-bridge-walberswick":["Southwold Railway Swing Bridge (Walberswick)","Swing",1,"United Kingdom","England",52.3236,1.6593,1],
 "spoorbrug-zuidbroek":["Spoorbrug Zuidbroek","Bascule",0,"Netherlands","Groningen",53.16088,6.89349,1],
 "st-louis-bay-double-swing-railroad-bridge-st-louis-county-mn":["St. Louis Bay Double Swing Railroad Bridge (St. Louis County, MN)","Swing",1,"United States","Minnesota",46.74598,-92.11041,1],
 "staraya-kalitva-floating-bridge":["Staraya Kalitva Floating Bridge","Pontoon",0,"Russia","Voronezh",50.12985,40.02337,1],
@@ -136,5 +138,6 @@
 "willowtree-marina-lift-bridge-no-19ab":["Willowtree Marina Lift Bridge (No 19AB)","Bascule",0,"United Kingdom","England",51.52146,-0.38105,1],
 "wilmarsdonkbrug":["Wilmarsdonkbrug","Bascule",0,"Belgium","Flanders",51.26078,4.38339,1],
 "zayachy-island-pontoon-footbridge-astrakhan":["Zayachy Island Pontoon Footbridge (Astrakhan)","Pontoon",0,"Russia","Astrakhan",46.31207,47.96165,1],
+"zocherbrug-linschoten":["Zocherbrug (Linschoten)","Bascule",5,"Netherlands","Utrecht",52.0553,4.9049,1],
 "zwartehoek-swing-bridge":["Zwartehoek swing bridge","Swing",1,"Belgium","East Flanders",50.94556,4.03889,1]
 }

@@ -41,6 +41,7 @@
 "dundas-bridge-james-street-wallaceburg":["Dundas Bridge, James Street (Wallaceburg)","Swing",0,"Canada","Ontario",42.59502,-82.38151,1],
 "ej-e-calumet-river-swing-bridge-chicago":["EJ&E Calumet River Swing Bridge (Chicago)","Swing",1,"United States","Illinois",41.72859,-87.53941,1],
 "fassett-street-bridge-lucas-county-oh":["Fassett Street Bridge (Lucas County, OH)","Swing",1,"United States","Ohio",41.62927,-83.53144,1],
+"fiddler-s-ferry-swing-bridge-sankey-canal":["Fiddler's Ferry swing bridge (Sankey Canal)","Swing",2,"United Kingdom","England",53.37284,-2.66333,1],
 "first-son-swing-bridge":["First Son swing bridge","Swing",1,"Netherlands","North Brabant",51.50531,5.49237,1],
 "florence-bridge-il-100-and-il-106":["Florence Bridge (IL 100 and IL 106)","Lift",0,"United States","Illinois",39.63271,-90.60729,1],
 "foxholes-lock-bridge-castleford":["Foxholes Lock Bridge (Castleford)","Swing",1,"United Kingdom","England",53.71691,-1.43098,1],
@@ -85,8 +86,10 @@
 "osor-swing-bridge":["Osor Swing Bridge","Swing",0,"Croatia","Primorsko-Goranska",44.69273,14.39234,1],
 "paradijsbrug":["Paradijsbrug","Bascule",0,"Netherlands","South Holland",52.18028,4.71208,1],
 "parker-bridge-us-1":["Parker Bridge (US 1)","Bascule",0,"United States","Florida",26.83153,-80.06028,1],
+"pastoor-van-der-plaatstraat-drawbridge-6-rijpwetering":["Pastoor van der Plaatstraat drawbridge 6 (Rijpwetering)","Bascule",4,"Netherlands","South Holland",52.1894,4.58519,1],
 "peenebrucke-loitz":["Peenebrücke Loitz","Bascule",0,"Germany","Mecklenburg-Vorpommern",53.96854,13.13226,1],
 "pentwater-channel-bridge-oceana-county-mi":["Pentwater Channel Bridge (Oceana County, MI)","Swing",1,"United States","Michigan",43.78004,-86.43756,1],
+"pont-levis-de-l-espierres-tourcoing":["Pont Levis de l'Espierres (Tourcoing)","Bascule",5,"France","Nord-Pas-de-Calais",50.7145,3.1563,0],
 "pont-transbordeur-du-martrou":["Pont transbordeur du Martrou","Transporter",0,"France","Poitou-Charentes",45.9161,-0.96072,1],
 "puntkers-patt-swing-footbridge-haren":["Püntkers Patt swing footbridge (Haren)","Swing",0,"Germany","Lower Saxony",52.78838,7.24717,1],
 "pylkwiersterbrege":["Pylkwiersterbrêge","Bascule",0,"Netherlands","Friesland",53.1833,5.83582,1],
@@ -95,6 +98,7 @@
 "richmond-dresden-bridge":["Richmond-Dresden Bridge","Swing",1,"United States","Maine",44.0907,-69.78289,1],
 "riverdale-bridge-pacific-county-wa":["Riverdale Bridge (Pacific County, WA)","Swing",1,"United States","Washington",46.69167,-123.73266,1],
 "rolderspad-footbridge-de-rijp":["Rolderspad footbridge (De Rijp)","Bascule",5,"Netherlands","North Holland",52.55875,4.85456,1],
+"rothersthorpe-drawbridge-no-6":["Rothersthorpe Drawbridge No 6","Lift",5,"United Kingdom","England",52.20579,-0.93866,0],
 "ruby-street-bridge-joliet":["Ruby Street Bridge (Joliet)","Bascule",0,"United States","Illinois",41.53664,-88.08313,1],
 "sale-swing-bridge":["Sale Swing Bridge","Swing",0,"Australia","Victoria",-38.14638,147.08696,1],
 "snow-reed-swing-bridge-sw-11th-avenue-fort-lauderdale":["Snow-Reed Swing Bridge (SW 11th Avenue, Fort Lauderdale)","Swing",0,"United States","Florida",26.11584,-80.15595,1],
@@ -115,5 +119,6 @@
 "zepelin-lock-swing-bridge":["Zepelin lock swing bridge","Swing",5,"Germany","Mecklenburg-Vorpommern",53.82726,12.04727,1],
 "zug-island-road-bridge-delray-connecting-railroad-bridge-141":["Zug Island Road Bridge (Delray Connecting Railroad Bridge 141)","Rolling bascule",0,"United States","Michigan",42.28917,-83.10933,1],
 "zugbrucke-altfriesack":["Zugbrücke Altfriesack","Bascule",0,"Germany","Brandenburg",52.84754,12.89052,1],
-"zuidergasfabriekbrug":["Zuidergasfabriekbrug","Bascule",4,"Netherlands","North Holland",52.33933,4.91386,1]
+"zuidergasfabriekbrug":["Zuidergasfabriekbrug","Bascule",4,"Netherlands","North Holland",52.33933,4.91386,1],
+"zuidweg-drawbridge-1-rijpwetering":["Zuidweg drawbridge 1 (Rijpwetering)","Bascule",4,"Netherlands","South Holland",52.18431,4.58959,1]
 }

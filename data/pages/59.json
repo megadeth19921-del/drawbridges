@@ -1,5 +1,6 @@
 {
 "antibes-street-bridge-eilat":["Antibes Street Bridge (Eilat)","Bascule",5,"Israel","Southern District",29.55307,34.96279,1],
+"bauhafen-bascule-bridge-wilhelmshaven":["Bauhafen bascule bridge (Wilhelmshaven)","Bascule",5,"Germany","Lower Saxony",53.5212,8.12835,1],
 "beach-channel-railroad-bridge-south-channel-jamaica-bay":["Beach Channel Railroad Bridge (South Channel, Jamaica Bay)","Swing",0,"United States","New York",40.59596,-73.81063,1],
 "begnagh-lifting-bridge":["Begnagh Lifting Bridge","Lift",0,"Ireland","Leinster",53.70965,-7.89719,1],
 "beweegbare-brug-esonstad":["Beweegbare brug Esonstad","Bascule",0,"Netherlands","Friesland",53.37785,6.16283,1],
@@ -17,6 +18,7 @@
 "brug-stad-van-gerwen":["Brug Stad van Gerwen","Bascule",0,"Netherlands","North Brabant",51.5094,5.53847,1],
 "buffalo-street-bridge-milwaukee-county-wi":["Buffalo Street Bridge (Milwaukee County, WI)","Bascule",1,"United States","Wisconsin",43.02853,-87.90529,0],
 "buitenhuizerbrug":["Buitenhuizerbrug","Bascule",2,"Netherlands","North Holland",52.43156,4.71876,1],
+"buitenzorg-drawbridge-rotterdam":["Buitenzorg drawbridge (Rotterdam)","Bascule",5,"Netherlands","South Holland",51.92356,4.52291,1],
 "christina-river-railroad-bridge-new-castle-county-de":["Christina River Railroad Bridge (New Castle County, DE)","Swing",1,"United States","Delaware",39.73402,-75.55876,1],
 "ciovo-bridge":["Čiovo Bridge","Bascule",0,"Croatia","Splitsko-Dalmatinska",43.51822,16.26499,1],
 "clock-warehouse-cut-drawbridge-shardlow":["Clock Warehouse Cut drawbridge (Shardlow)","Bascule",2,"United Kingdom","England",52.86793,-1.34559,0],
@@ -36,8 +38,10 @@
 "draaibrug-de-syl-heeg":["Draaibrug De Syl (Heeg)","Swing",0,"Netherlands","Friesland",52.96881,5.60628,1],
 "draaivonder-nr-1-stadskanaal":["Draaivonder Nr. 1 (Stadskanaal)","Swing",0,"Netherlands","Groningen",52.99475,6.94037,1],
 "duwamish-river-railroad-bridge-king-county-wa":["Duwamish River Railroad Bridge (King County, WA)","Swing",1,"United States","Washington",47.50046,-122.28633,0],
+"egbert-gorterbrug-almelo":["Egbert Gorterbrug (Almelo)","",4,"Netherlands","Overijssel",52.35776,6.65917,1],
 "eidersperrwerk-bascule-bridge":["Eidersperrwerk bascule bridge","Bascule",0,"Germany","Schleswig-Holstein",54.26603,8.84555,1],
 "elsfleth-ohrt-railway-swing-bridge":["Elsfleth-Ohrt railway swing bridge","Swing",1,"Germany","Lower Saxony",53.22139,8.4585,1],
+"enkbrug-raalte":["Enkbrug (Raalte)","Bascule",5,"Netherlands","Overijssel",52.38705,6.2805,1],
 "faidherbe-bridge":["Faidherbe Bridge","Swing",0,"Senegal","Saint-Louis",16.02585,-16.5028,1],
 "fanerbrug":["Fanerbrug","Bascule",0,"Netherlands","Groningen",53.23795,6.39244,1],
 "fietsbrug-winschoten":["Fietsbrug Winschoten","Bascule",0,"Netherlands","Groningen",53.14044,7.07499,1],
@@ -139,5 +143,6 @@
 "willow-avenue-bridge-cuyahoga-county-oh":["Willow Avenue Bridge (Cuyahoga County, OH)","Swing",1,"United States","Ohio",41.49726,-81.71015,1],
 "wishkah-street-bridge-aberdeen":["Wishkah Street Bridge (Aberdeen)","Bascule",0,"United States","Washington",46.97716,-123.81177,1],
 "xinzha-drawbridge-shanghai":["Xinzha Drawbridge (Shanghai)","Bascule",1,"China","Shanghai",31.24282,121.46145,1],
+"ypenhof-drawbridge-rotterdam":["Ypenhof drawbridge (Rotterdam)","Bascule",5,"Netherlands","South Holland",51.92685,4.52232,1],
 "zijlpoortsbrug":["Zijlpoortsbrug","Bascule",5,"Netherlands","South Holland",52.16175,4.50499,1]
 }
