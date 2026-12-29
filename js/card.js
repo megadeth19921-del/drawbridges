@@ -97,7 +97,7 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSav
           small('zoom', 'Zoom in', onZoom),
         ),
       ),
-      el('h2', { textContent: bridge.name }),
+      el('h1', { textContent: bridge.name }),
       el('p', { className: 'where' }, onTell ? el('a', { href: placeAddress(bridge), textContent: place }) : place),
       statusBox(bridge, record),
       el('div', { className: 'look' }, streetButton, aboveButton),

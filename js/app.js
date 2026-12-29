@@ -32,7 +32,8 @@ let around = null; // the visitor's spot and the bridges near it, while that lis
 const { pages, open = '', country = '', region = '', places = '', list = '' } = document.documentElement.dataset;
 const hasPages = pages !== undefined;
 const home = new URL('.', document.baseURI).pathname;
-const homeTitle = open ? 'Drawbridges of the World' : document.title;
+const ownTitle = document.title; // what this address came with, such as the bridge, its type and its place
+const homeTitle = open ? 'Drawbridges of the World' : ownTitle;
 const backTo = country || places || list ? location.pathname : `${hasPages ? home : location.pathname}#map`;
 
 const timeAddress = `${backTo.split('#')[0]}#timelapse`;
@@ -61,7 +62,7 @@ async function openCard(bridge, { move = true } = {}) {
   if (timelapse?.isPlaying()) timelapse.pause();
   selected = bridge;
   history.replaceState(null, '', hasPages ? `${home}bridge/${bridge.slug}` : `#${bridge.slug}`);
-  if (hasPages) document.title = bridge.name;
+  if (hasPages) document.title = bridge.slug === open ? ownTitle : bridge.name;
   map?.select(bridge);
   if (move) map?.goTo(bridge);
   const [{ showCard }, record] = await Promise.all([import('./card.js'), loadCard(bridge).catch(() => ({}))]);
@@ -127,7 +128,11 @@ async function openNear() {
     setFilters();
     syncPanel();
     applyFilters();
-    const found = showNear(spot, { onBack: closeNear, onPick: pick, onPoint: prepareCard });
+    const onReach = found => {
+      around.found = found;
+      map?.showVisitor(spot, found);
+    };
+    const found = showNear(spot, { onBack: closeNear, onPick: pick, onPoint: prepareCard, onReach });
     around = { spot, found };
     listPosition = 0;
     byId('finder').hidden = true;
