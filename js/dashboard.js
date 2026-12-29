@@ -428,7 +428,7 @@ function drawHeadline() {
   const { length } = rows;
   const [place, count] = largestFirst(countBy(rows, bridge => bridge.country))[0] ?? ['', 0];
   const share = count / length;
-  const name = /^(Netherlands|United|Isle)/.test(place) ? `the ${place}` : place;
+  const name = /^(Netherlands|United|Isle|Philippines)/.test(place) ? `the ${place}` : place;
   if (isFiltered()) headline.textContent = `${number(length)} ${length === 1 ? 'bridge' : 'bridges'} found`;
   else if (Math.abs(share - 1 / 3) < 0.02)
     headline.textContent = `One in three of these drawbridges is in ${name}`;
