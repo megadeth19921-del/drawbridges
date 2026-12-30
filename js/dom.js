@@ -1,7 +1,7 @@
-/** Creates an element, sets its properties and appends its children (null children are skipped). */
+/** Creates an element, sets its properties and appends its children (null and false children are skipped). */
 export function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
-  node.append(...children.filter(child => child != null));
+  node.append(...children.filter(child => child != null && child !== false));
   return node;
 }
 

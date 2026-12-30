@@ -3,6 +3,7 @@ import { findBridge, viewed } from './bridges.js';
 /* The bridges somebody saved to their account. Only the website has accounts, any other copy never loads this. */
 const PENDING = 'drawbridges-save';
 const PENDING_TIME = 15 * 60_000;
+const RETRY_TIME = 60_000;
 
 const account = () => import('/a/account.js');
 const listeners = [];
@@ -10,6 +11,9 @@ const listeners = [];
 let person = null;
 let counted = false; // once the viewed bridges are known
 let slugs = [];
+const unsent = new Set(); // viewed, but not on the account yet
+let sending = false;
+let retry;
 export let link = '';
 
 export const isSignedIn = () => Boolean(person);
@@ -45,7 +49,7 @@ export async function loadSaved() {
   if (person) {
     const [saved, seen] = await Promise.all([call('saved'), call('viewed').catch(() => ({ slugs: [] }))]);
     viewed.clear();
-    for (const slug of seen.slugs) viewed.add(slug);
+    for (const slug of [...unsent, ...seen.slugs]) viewed.add(slug);
     counted = true;
     slugs = saved.bridges.map(({ slug }) => slug);
     link = saved.link;
@@ -57,21 +61,34 @@ export async function loadSaved() {
 }
 
 /** Counts a bridge as viewed. Only for people who are signed in. True when it's a new one. */
-export async function setViewed(bridge) {
+export function setViewed(bridge) {
   if (!person || !counted || viewed.has(bridge.slug)) return false;
   const before = [...viewed];
   viewed.clear();
   for (const slug of [bridge.slug, ...before]) viewed.add(slug);
+  unsent.add(bridge.slug);
   tellAll();
-  try {
-    const { call } = await account();
-    await call('viewed', { slug: bridge.slug });
-    return true;
-  } catch {
-    viewed.delete(bridge.slug);
-    tellAll();
-    return false;
+  sendViewed();
+  return true;
+}
+
+/** Sends them one at a time. What the server doesn't take stays counted here and goes again a minute later. */
+async function sendViewed() {
+  if (sending) return;
+  sending = true;
+  clearTimeout(retry);
+  for (const slug of unsent) {
+    unsent.delete(slug);
+    try {
+      const { call } = await account();
+      await call('viewed', { slug });
+    } catch {
+      unsent.add(slug);
+      retry = setTimeout(sendViewed, RETRY_TIME);
+      break;
+    }
   }
+  sending = false;
 }
 
 /** Shows at once. If the server says no, it goes back. */

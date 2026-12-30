@@ -94,6 +94,7 @@
 "pont-helene-duc":["Pont Hélène-Duc","Swing",0,"France","Ile-de-France",48.87311,2.36402,1],
 "pont-levant-de-saint-mansuy":["Pont Levant de Saint-Mansuy","Bascule",0,"France","Lorraine",48.68118,5.89462,0],
 "ponte-degli-armatori-varazze":["Ponte degli Armatori (Varazze)","Swing",0,"Italy","Liguria",44.35435,8.56907,1],
+"porta-nuova-swing-bridge-venice":["Porta Nuova Swing Bridge (Venice)","Swing",1,"Italy","Veneto",45.4365,12.358,1],
 "portengensebrug":["Portengensebrug","Bascule",0,"Netherlands","Utrecht",52.15987,4.95902,1],
 "povenets-lock-2-swing-bridge":["Povenets Lock 2 Swing Bridge","Swing",0,"Russia","Karelia",62.84859,34.84108,1],
 "rancocas-creek-railroad-swing-bridge-delanco-riverside":["Rancocas Creek Railroad Swing Bridge (Delanco-Riverside)","Swing",1,"United States","New Jersey",40.04442,-74.9533,1],
@@ -121,6 +122,7 @@
 "wabash-railroad-bridge-marion-county-mo":["Wabash Railroad Bridge (Marion County, MO)","Swing",1,"United States","Missouri",39.72427,-91.36219,1],
 "walbeekbrug-borculo":["Walbeekbrug (Borculo)","Bascule",5,"Netherlands","Gelderland",52.11586,6.52208,0],
 "walk-bridge-norwalk":["Walk Bridge (Norwalk)","Swing",0,"United States","Connecticut",41.10047,-73.41528,1],
+"watford-bridge-of-1903-bermuda":["Watford Bridge of 1903 (Bermuda)","Swing",1,"Bermuda","Sandys",32.30514,-64.8581,1],
 "york-river-naval-pier-lift-bridge-yorktown":["York River Naval Pier Lift Bridge (Yorktown)","Lift",4,"United States","Virginia",37.25725,-76.53515,1],
 "zijlroedebrug":["Zijlroedebrug","Bascule",0,"Netherlands","Friesland",52.84686,5.70008,1]
 }
