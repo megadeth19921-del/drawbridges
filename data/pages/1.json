@@ -1,4 +1,5 @@
 {
+"aardbeienbrug-aalsmeer":["Aardbeienbrug (Aalsmeer)","Bascule",5,"Netherlands","North Holland",52.26414,4.73978,1],
 "abbenfleth-barrage-bascule-bridge":["Abbenfleth barrage bascule bridge","Bascule",0,"Germany","Lower Saxony",53.669,9.49419,1],
 "akhmim-bridge-sohag":["Akhmim Bridge (Sohag)","Swing",0,"Egypt","Sohag",26.55866,31.70175,1],
 "backi-monostor-pontoon-bridge":["Bački Monoštor Pontoon Bridge","Pontoon",0,"Serbia","",45.80634,18.93753,1],
@@ -22,6 +23,7 @@
 "conrail-river-rouge-bridge":["Conrail River Rouge Bridge","Bascule",0,"United States","Michigan",42.28288,-83.13565,1],
 "csx-chef-menteur-pass-bridge":["CSX Chef Menteur Pass Bridge","Swing",0,"United States","Louisiana",30.06438,-89.80052,1],
 "csx-savannah-river-bridge-clyo":["CSX Savannah River Bridge (Clyo)","Swing",2,"United States","Georgia",32.52492,-81.26277,1],
+"de-woude-drawbridge":["De Woude drawbridge","Bascule",5,"Netherlands","North Holland",52.54708,4.77372,1],
 "delcambre-railroad-bridge":["Delcambre Railroad Bridge","Lift",0,"United States","Louisiana",29.95069,-91.98305,1],
 "delta-footbridge-ismailia-canal":["Delta Footbridge (Ismailia Canal)","Bascule",4,"Egypt","Cairo",30.11835,31.28569,1],
 "depot-slough-bridge-lincoln-county-or":["Depot Slough Bridge (Lincoln County, OR)","Bascule",1,"United States","Oregon",44.62163,-123.94583,1],
@@ -72,6 +74,7 @@
 "pansio-bascule-bridge":["Pansio bascule bridge","Bascule",2,"Finland","Southwest Finland",60.448,22.1989,1],
 "passerella-luciana-pacifici-movable-bridge":["Passerella Luciana Pacifici movable bridge","Bascule",5,"Italy","Tuscany",43.86483,10.2442,1],
 "patch-bridge-no-5":["Patch Bridge (No 5)","Swing",0,"United Kingdom","England",51.73611,-2.39566,1],
+"peelstraat-drawbridge-erica":["Peelstraat drawbridge (Erica)","Bascule",5,"Netherlands","Drenthe",52.68776,6.91423,1],
 "pencelli-court-lift-bridge-no-155":["Pencelli Court Lift Bridge (No 155)","Bascule",0,"United Kingdom","Wales",51.91693,-3.32287,1],
 "plantsoenbrug-wildervank":["Plantsoenbrug (Wildervank)","Swing",0,"Netherlands","Groningen",53.08372,6.86588,1],
 "pont-hydraulique-tourcoing":["Pont Hydraulique (Tourcoing)","Lift",2,"France","Nord-Pas-de-Calais",50.71339,3.15652,1],
@@ -121,5 +124,6 @@
 "wood-end-lift-bridge-no-24":["Wood End Lift Bridge (No 24)","Bascule",0,"United Kingdom","England",53.36747,-2.03716,1],
 "woudbloembrug":["Woudbloembrug","Bascule",0,"Netherlands","Groningen",53.2178,6.73867,1],
 "yazoo-river-railroad-swing-bridge-redwood":["Yazoo River Railroad Swing Bridge (Redwood)","Swing",2,"United States","Mississippi",32.48773,-90.81758,1],
+"yew-tree-swing-bridge-no-14-droylsden":["Yew Tree Swing Bridge (No 14, Droylsden)","Swing",0,"United Kingdom","England",53.47695,-2.16146,1],
 "yttre-jarnvagsbron":["Yttre Järnvågsbron","Swing",1,"Sweden","Vastra Gotaland",57.70298,11.95306,1]
 }
