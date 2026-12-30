@@ -43,6 +43,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/estonia</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/finland</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/france</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/georgia</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/germany</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/ghana</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/gibraltar</loc></url>
@@ -66,7 +67,9 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/kazakhstan</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/kenya</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/latvia</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/lebanon</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/lithuania</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/luxembourg</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/macau</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/malawi</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/in/malaysia</loc></url>
@@ -942,6 +945,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/boundary-lift-bridge-no-141</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bourg-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bourne-highway-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bourscheid-castle-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bourtange-fortress-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bourtangersluisbrug-vlagtwedde</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/bovendraai-appelscha</loc></url>
@@ -2149,6 +2153,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-coast-boardwalk-bascule-bridge-east</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-coast-boardwalk-bascule-bridge-west</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-coast-boardwalk-swing-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-gate-drawbridge-hsinchu</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-haddam-swing-bridge-route-82</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-holmes-bascule-bridge-lincoln</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/east-old-dock-swing-bridge-leith</loc></url>
@@ -2191,6 +2196,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/egerton-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/egg-harbor-green-bank-road-bridge-1926</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/egremont-swing-bridge-chichester-canal</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/eich-gate-drawbridge-luxembourg-city</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/eiderbrucke-friedrichstadt</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/eiderbrucke-tonning</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/eidersperrwerk-bascule-bridge</loc></url>
@@ -2539,11 +2545,14 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-du-parmont-rolling-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-frances-international-falls-bridge-mn</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-george-drawbridge-ardersier</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-klapperkop-drawbridge-pretoria</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-la-latte-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-la-latte-outer-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-louvois-keep-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-madison-bridge-lee-county-ia</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-madison-toll-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-nieuw-amsterdam-drawbridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-of-buenos-aires-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-pannerden-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-pike-bridge-rigolets-us-90</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-point-channel-rolling-lift-bridge</loc></url>
@@ -2557,10 +2566,15 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-street-bridge-wayne-county-mi</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-street-bridge-wayne-county-mi-1921</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fort-vauban-drawbridge-fouras</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fortaleza-de-santo-antonio-de-ratones-drawbridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fortaleza-de-sao-joao-baptista-drawbridge-angra-do-heroismo</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fortaleza-de-sao-jose-da-ponta-grossa-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fortaleza-do-pico-drawbridge-funchal</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-campone-drawbridge-messina</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-da-ponta-da-bandeira-drawbridge-lagos</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-de-monte-serrat-drawbridge-salvador</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-de-sao-bras-drawbridge-ponta-delgada</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-de-sao-sebastiao-drawbridge-angra-do-heroismo</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-dei-centri-drawbridge-messina</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forte-principe-da-beira-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/forth-river-railway-bridge-leith</loc></url>
@@ -2636,6 +2650,9 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fruitvale-avenue-bridge-miller-sweeney-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fruitvale-avenue-railroad-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuerte-de-san-diego-drawbridge-acapulco</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuerte-reina-luisa-drawbridge-osorno</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuerte-san-felipe-drawbridge-bacalar</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuerte-san-jose-drawbridge-guatemala-city</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuerte-san-miguel-drawbridge-rocha</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuhrmann-boulevard-bridge-erie-county-ny</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/fuller-warren-bridge-1954</loc></url>
@@ -3613,6 +3630,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kali-baru-old-harbor-drawbridge-semarang</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kaliningrad-new-railway-lift-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kaltimo-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kalutara-fort-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kalvebrug</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kalverhekkenbrug-kampen</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/kamelenbrug-landsmeer</loc></url>
@@ -4710,6 +4728,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/morspoortbrug</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/morton-farm-lift-bridge-no-82a</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/morton-swing-bridge-no-198a</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/moscow-gate-drawbridge-kherson</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/moss-bluff-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/moss-bluff-bridge-calcasieu-parish-la</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/moss-double-swing-bridge</loc></url>
@@ -4733,7 +4752,9 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/most-zwodzony-w-tujsku</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/mostorod-footbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/mostorod-movable-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/motsameta-monastery-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/mount-garrett-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/moussa-castle-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/mouterbrug</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/movable-bridge-kondratovo</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/movable-bridge-mers-les-bains</loc></url>
@@ -4835,6 +4856,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ne-163rd-street-bridge-sunny-isles-beach-eastbound</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ne-163rd-street-bridge-sunny-isles-beach-westbound</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/neale-sound-bridge-charles-county-md</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/neamt-citadel-drawbridge-targu-neamt</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/neches-river-railroad-bridge-jefferson-county-tx</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/neches-river-railroad-bridge-jefferson-county-tx-2</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/neches-river-railroad-lift-bridge-beaumont</loc></url>
@@ -5122,6 +5144,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/oceanic-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/oceanic-bridge-monmouth-county-nj</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/oceanport-draw</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ochakiv-gate-drawbridge-kherson</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ochtum-barrage-bascule-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ocmulgee-river-bridge-pulaski-county-ga</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/ocmulgee-river-railroad-bridge-abbeville</loc></url>
@@ -5173,6 +5196,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-fort-bayou-bridge-jackson-county-ms</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-fort-bayou-bridge-jackson-county-ms-1929</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-gabarre-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-gate-drawbridge-galle-fort</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-goole-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-gutuyevsky-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-haughton-rd-bridge-washington-county-nc</loc></url>
@@ -5205,6 +5229,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-roosevelt-bridge-dixie-highway-stuart</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-rooster-bridge-marengo-county-al</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-sampsonievsky-bridge</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-sauer-bridge-drawbridge-echternach</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-slys-swing-bridge-smiths-falls</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-sp-42-lift-bridge-caorle</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/old-stocksund-railway-bridge</loc></url>
@@ -6016,6 +6041,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puente-rafael-alberti-formerly-puente-jose-leon-de-carranza-cadiz</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puente-victorino-de-la-plaza</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puentelevadizo-cano-martin-pena-bridge-san-juan-county-pr</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puerta-de-santiago-drawbridge-melilla</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puerta-del-mar-lock-railway-bascule-bridge-seville</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/pueyrredon-bridge-of-1903</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/puke-bridge-paeroa</loc></url>
@@ -7085,6 +7111,7 @@
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/sturgeon-bay-swing-railroad-bridge-door-county-wi</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/stutson-street-bridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/stuurhuisbrug-delfzijl</loc></url>
+<url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/suceava-fortress-drawbridge</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/sudergoabrege</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/suderseeweibrege</loc></url>
 <url><loc>https://kevinkrzynowek.com/projects/drawbridges/bridge/suderwiekster-brugg</loc></url>
