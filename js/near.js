@@ -13,7 +13,7 @@ const inMiles = /-(US|GB|LR)$/i.test(navigator.language) || navigator.language =
 const UNIT = inMiles ? 1.609344 : 1;
 const radians = degrees => (degrees * Math.PI) / 180;
 
-function distance(a, b) {
+export function distance(a, b) {
   const across = Math.sin(radians(b.lat - a.lat) / 2) ** 2;
   const along = Math.sin(radians(b.lon - a.lon) / 2) ** 2;
   const share = across + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * along;
@@ -24,7 +24,7 @@ const reachName = reach => {
   if (reach === 1) return inMiles ? 'a mile' : 'a kilometer';
   return `${reach} ${inMiles ? 'miles' : 'kilometers'}`;
 };
-const short = far => `${far < 10 ? far.toFixed(1) : number(Math.round(far))} ${inMiles ? 'mi' : 'km'}`;
+export const short = far => `${far < 10 ? far.toFixed(1) : number(Math.round(far))} ${inMiles ? 'mi' : 'km'}`;
 
 /** Asks the browser where the visitor is. Nothing is kept or sent to this site. */
 export function findMe() {

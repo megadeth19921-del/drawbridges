@@ -70,6 +70,7 @@ async function openCard(bridge, { move = true } = {}) {
   showCard(bridge, record, {
     onBack: closeCard,
     onLook: look,
+    onPick: pick,
     onZoom: () => map?.zoomIn(bridge),
     onTell: hasPages && (() => tell(bridge)),
     onSave: hasPages && ((on, say) => save(bridge, on, say)),

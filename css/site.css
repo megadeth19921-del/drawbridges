@@ -2106,6 +2106,30 @@ dd {
 }
 
 /* Notes that people left about a bridge */
+.nearby h3 {
+  margin: 22px 0 6px;
+  font-size: 17px;
+}
+.nearby ul {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.nearby li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.nearby a {
+  overflow-wrap: anywhere;
+}
+.nearby small {
+  flex: none;
+  color: var(--quiet);
+  font-size: 14px;
+}
 .notes h3 {
   margin: 22px 0 8px;
   font-size: 17px;

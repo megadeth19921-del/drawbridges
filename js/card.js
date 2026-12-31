@@ -1,8 +1,9 @@
 import { aerialPhoto } from './aerial.js';
-import { isAntique, placeAddress } from './bridges.js';
+import { bridges, isAntique, isStanding, placeAddress } from './bridges.js';
 import { diagram } from './diagram.js';
 import { byId, el, icon, newTab, press } from './dom.js';
 import { GONE, LIKELY_WORKING, STATUSES, typeColor, TYPES, WORKING } from './kinds.js';
+import { distance, short } from './near.js';
 import { chosenPhoto, findPhoto } from './photo.js';
 import { isSaved, onSaved } from './saved.js';
 import { share } from './share.js';
@@ -10,6 +11,9 @@ import { findStreetView, markMissing, serviceLinks, warmUp } from './streetview.
 
 const isAddress = text => /^https?:/.test(text ?? '');
 const siteName = address => new URL(address).hostname.replace(/^www\./, '');
+
+const NEARBY_REACH = 25;
+const NEARBY_LISTED = 5;
 
 let current = null;
 
@@ -66,8 +70,33 @@ function factList({ lat, lon }, record) {
   );
 }
 
+/** The closest bridges that are still standing. Remote bridges have none in reach. */
+function nearby(bridge, folder, onPick) {
+  const closest = bridges
+    .filter(other => other !== bridge && isStanding(other))
+    .map(other => ({ other, far: distance(bridge, other) }))
+    .filter(({ far }) => far <= NEARBY_REACH)
+    .sort((a, b) => a.far - b.far)
+    .slice(0, NEARBY_LISTED);
+  if (!closest.length) return null;
+  const link = ({ other, far }) => {
+    const open = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      onPick(other);
+    };
+    return el(
+      'li',
+      {},
+      el('a', { href: folder + other.slug, textContent: other.name, onclick: open }),
+      el('small', { textContent: short(Math.max(far, 0.1)) }),
+    );
+  };
+  return el('section', { className: 'nearby' }, el('h3', { textContent: 'Bridges nearby' }), el('ul', {}, ...closest.map(link)));
+}
+
 /** Draws the card in one go, so nothing moves while its pictures load. */
-export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSave, address }) {
+export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSave, onPick, address }) {
   current = bridge;
   const place = [bridge.region, bridge.country].filter(Boolean).join(', ');
   const streetText = el('span', { textContent: 'Street view' });
@@ -104,6 +133,7 @@ export function showCard(bridge, record, { onBack, onLook, onZoom, onTell, onSav
       chosenPhoto(bridge, record.photo),
       typeBox(bridge),
       factList(bridge, record),
+      nearby(bridge, onTell ? 'bridge/' : '#', onPick),
       aerialPhoto(bridge),
       el('div', { className: 'links' }, ...serviceLinks(bridge)),
       onTell && el('p', { className: 'tell' }, el('button', { textContent: 'Comment or report a mistake', onclick: onTell })),
