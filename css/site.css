@@ -1978,6 +1978,12 @@ dd {
   margin-top: 14px;
 }
 
+/* The words at the top of the page of a state */
+#intro {
+  margin: 12px 0 8px;
+  font-size: 15px;
+}
+
 /* Lists of bridges on the page of a country or state */
 #places ul {
   margin: 0;
