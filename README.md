@@ -21,6 +21,7 @@ The bridges are in the `data` folder:
 - `bridges.json`: name, type, location and status of every bridge
 - `facts.json`: waterway, year built, other names and details, in the same order
 - `cards`: sources and photos
+- `pages`: the web address of every bridge
 
 You can also download the list as a CSV file from the dashboard on the map.
 
